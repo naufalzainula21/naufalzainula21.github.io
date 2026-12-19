@@ -139,7 +139,7 @@ svg.fill { fill: currentColor; stroke: none; }
 .hero__roles span { padding: .35rem .75rem; border: 1px dashed var(--line); border-radius: 6px; color: var(--text); }
 .hero__roles span:nth-child(3) { border-color: color-mix(in srgb, var(--red) 55%, transparent); color: var(--red); }
 .hero__cta { display: flex; flex-wrap: wrap; gap: .75rem; }
-.hero__photo { margin: 0; justify-self: end; position: relative; width: fit-content; display: flex; flex-direction: column; align-items: center; }
+.hero__photo { margin: 0; justify-self: end; position: relative; width: fit-content; display: flex; flex-direction: column; align-items: flex-start; }
 .hero__photo img {
   width: min(360px, 100%); height: auto; aspect-ratio: 1; object-fit: cover; border-radius: 28px;
   border: 1px solid var(--line); box-shadow: 14px 14px 0 -1px var(--bg), 14px 14px 0 0 color-mix(in srgb, var(--accent) 55%, transparent), var(--shadow); filter: grayscale(.15) contrast(1.04);
