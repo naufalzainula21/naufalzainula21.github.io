@@ -7,20 +7,6 @@
   /* ---------- Projects (edit this list to update the Work section) ---------- */
   var PROJECTS = [
     {
-      cat: 'esports', label: 'Esports · Web app', year: '2026', wide: true, badge: 'In use',
-      title: 'Direborn Esports Team Hub',
-      desc: 'Public site for Direborn\'s Dota 2 division: Results, Schedule and Dota 2 Pro Circuit. One admin signs in to add matches and results; works on phone and installs to the home screen.',
-      tags: ['React 19', 'TypeScript', 'Vite', 'Cloudflare Workers', 'D1'],
-      repo: 'direborn_all_in_one_web'
-    },
-    {
-      cat: 'esports', label: 'Esports · Tool', year: '2026', wide: true, badge: 'Live demo',
-      title: 'Direborn Draft Simulator',
-      desc: 'Dota 2 drafting tool: a hero knowledge base the team fills in (counters, synergies, combos), a live pick/ban board with suggestions, and an Intel view for a second screen.',
-      tags: ['Vanilla JS', 'Node', 'Single-file app'],
-      repo: 'draft_direborn_app', demo: 'https://naufalzainula21.github.io/draft_direborn_app/'
-    },
-    {
       cat: 'apps', label: 'Web app · PWA', year: '2026',
       title: 'Jon Pocket — Budget Tracker',
       desc: 'Mobile-first budget tracker that installs like a native app. Pockets, transfers, payday-based monthly cycles, budgets, charts and cloud sync.',
@@ -77,14 +63,14 @@
       repo: 'mining-portfolio'
     },
     {
-      cat: 'gis', label: 'Urban mobility', year: '2026',
+      cat: 'gis', label: 'Urban mobility', year: '2026', wide: true,
       title: 'NYC Citi Bike Analysis',
       desc: 'Urban mobility analysis of NYC Citi Bike trips: when and where people ride, mapped at station level.',
       tags: ['Python', 'GeoPandas', 'Folium'],
       repo: 'nyc-citibike-analysis'
     },
     {
-      cat: 'gis', label: 'Bachelor thesis', year: '2024',
+      cat: 'gis', label: 'Bachelor thesis', year: '2024', wide: true,
       title: 'Land Value & the Al-Jabbar Mosque',
       desc: 'Identified land-price changes after the Al-Jabbar Mosque was built in Gedebage, Bandung, using the Hedonic Pricing Method. Institut Teknologi Bandung.',
       tags: ['Hedonic pricing', 'GIS', 'Urban planning']
@@ -122,11 +108,52 @@
       b.classList.toggle('is-active', on);
       b.setAttribute('aria-selected', on);
     });
-    document.querySelectorAll('.project').forEach(function (el) {
+    document.querySelectorAll('.project, .feature').forEach(function (el) {
       var show = cat === 'all' || el.dataset.cat === cat;
       el.classList.toggle('is-hidden', !show);
       if (show) { el.style.animation = 'none'; void el.offsetWidth; el.style.animation = ''; }
     });
+  }
+
+  /* ---------- Featured project screen showcase ---------- */
+  function initShowcase() {
+    var root = document.getElementById('showcase');
+    if (!root) return;
+    var tabs = root.querySelectorAll('.browser__tab');
+    var shots = root.querySelectorAll('.browser__screen img');
+    var bar = root.querySelector('.browser__progress');
+    var cap = document.getElementById('showcaseCaption');
+    var CAPTIONS = [
+      'Home — next match, form and results at a glance',
+      'Draft — counters and pro-match data for every hero',
+      'Calendar — staff-only schedule of matches, scrims and tournaments'
+    ];
+    var MS = 6000, i = 0, timer = null;
+    var still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    root.style.setProperty('--shot-ms', MS + 'ms');
+
+    function show(n) {
+      i = (n + shots.length) % shots.length;
+      shots.forEach(function (s, k) { s.classList.toggle('is-active', k === i); });
+      tabs.forEach(function (t, k) { t.classList.toggle('is-active', k === i); t.setAttribute('aria-selected', k === i); });
+      cap.textContent = CAPTIONS[i];
+    }
+    function play() {
+      if (still) return;
+      stop();
+      bar.classList.remove('is-running'); void bar.offsetWidth; bar.classList.add('is-running');
+      timer = setTimeout(function () { show(i + 1); play(); }, MS);
+    }
+    function stop() { clearTimeout(timer); timer = null; bar.classList.remove('is-running'); }
+
+    tabs.forEach(function (t, k) { t.addEventListener('click', function () { show(k); play(); }); });
+    root.addEventListener('mouseenter', stop);
+    root.addEventListener('mouseleave', play);
+    root.addEventListener('focusin', stop);
+    // Only rotate while the card is on screen
+    if ('IntersectionObserver' in window) {
+      new IntersectionObserver(function (e) { e[0].isIntersecting ? play() : stop(); }, { threshold: .35 }).observe(root);
+    } else { play(); }
   }
 
   /* ---------- Live GitHub activity ---------- */
@@ -228,6 +255,8 @@
     a.addEventListener('click', function () { setFilter(a.dataset.filterJump); });
   });
   drawContours();
+  initShowcase();
+  document.getElementById('statProjects').textContent = PROJECTS.length + document.querySelectorAll('.feature').length;
   initTheme();
   initNav();
   initReveal();
