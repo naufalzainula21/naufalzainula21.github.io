@@ -7,13 +7,6 @@
   /* ---------- Projects (edit this list to update the Work section) ---------- */
   var PROJECTS = [
     {
-      cat: 'apps', label: 'Web app · PWA', year: '2026',
-      title: 'Jon Pocket — Budget Tracker',
-      desc: 'Mobile-first budget tracker that installs like a native app. Pockets, transfers, payday-based monthly cycles, budgets, charts and cloud sync.',
-      tags: ['HTML/CSS/JS', 'PWA', 'No build step'],
-      repo: 'financial_planner_app'
-    },
-    {
       cat: 'data', label: 'Data + ML pipeline', year: '2026',
       title: 'Car Sales Data & ML Pipeline',
       desc: 'Batch pipeline from Postgres, a Google Sheet and a JSON API through staging and warehouse layers, then trains a selling-price model and ships it to MinIO.',
@@ -35,14 +28,14 @@
       repo: 'paccafe_data_pipeline_week_4'
     },
     {
-      cat: 'data', label: 'Data warehouse', year: '2026',
+      cat: 'data', label: 'Data warehouse', year: '2026', wide: true,
       title: 'PacBook Data Warehouse',
       desc: 'Kimball dimensional model for a book retailer, separating OLTP from analytics with an automated ELT pipeline and documented test scenarios.',
       tags: ['Kimball', 'ELT', 'PostgreSQL'],
       repo: 'pacbook_optional_project'
     },
     {
-      cat: 'data', label: 'Database design', year: '2026',
+      cat: 'data', label: 'Database design', year: '2026', wide: true,
       title: 'Used Car Marketplace Database',
       desc: 'Normalised relational database for a used car marketplace, with complex SQL queries and Python-generated data. Final project, SQL course at Pacmann Academy.',
       tags: ['PostgreSQL', 'SQL', 'Python'],
@@ -115,45 +108,41 @@
     });
   }
 
-  /* ---------- Featured project screen showcase ---------- */
-  function initShowcase() {
-    var root = document.getElementById('showcase');
-    if (!root) return;
-    var tabs = root.querySelectorAll('.browser__tab');
-    var shots = root.querySelectorAll('.browser__screen img');
-    var bar = root.querySelector('.browser__progress');
-    var cap = document.getElementById('showcaseCaption');
-    var CAPTIONS = [
-      'Home — next match, form and results at a glance',
-      'Draft — counters and pro-match data for every hero',
-      'Calendar — staff-only schedule of matches, scrims and tournaments'
-    ];
-    var MS = 6000, i = 0, timer = null;
+  /* ---------- Featured project screen showcases ---------- */
+  // Each .showcase holds tab buttons and screenshots (img[data-caption]); they rotate while on screen.
+  function initShowcases() {
     var still = matchMedia('(prefers-reduced-motion: reduce)').matches;
-    root.style.setProperty('--shot-ms', MS + 'ms');
+    var MS = 6000;
+    document.querySelectorAll('.showcase').forEach(function (root) {
+      var tabs = root.querySelectorAll('.browser__tab');
+      var shots = root.querySelectorAll('.browser__screen img');
+      var bar = root.querySelector('.browser__progress');
+      var cap = root.closest('.feature__visual').querySelector('.feature__caption');
+      var i = 0, timer = null;
+      root.style.setProperty('--shot-ms', MS + 'ms');
 
-    function show(n) {
-      i = (n + shots.length) % shots.length;
-      shots.forEach(function (s, k) { s.classList.toggle('is-active', k === i); });
-      tabs.forEach(function (t, k) { t.classList.toggle('is-active', k === i); t.setAttribute('aria-selected', k === i); });
-      cap.textContent = CAPTIONS[i];
-    }
-    function play() {
-      if (still) return;
-      stop();
-      bar.classList.remove('is-running'); void bar.offsetWidth; bar.classList.add('is-running');
-      timer = setTimeout(function () { show(i + 1); play(); }, MS);
-    }
-    function stop() { clearTimeout(timer); timer = null; bar.classList.remove('is-running'); }
+      function show(n) {
+        i = (n + shots.length) % shots.length;
+        shots.forEach(function (s, k) { s.classList.toggle('is-active', k === i); });
+        tabs.forEach(function (t, k) { t.classList.toggle('is-active', k === i); t.setAttribute('aria-selected', k === i); });
+        if (cap) cap.textContent = shots[i].dataset.caption || '';
+      }
+      function stop() { clearTimeout(timer); timer = null; bar.classList.remove('is-running'); }
+      function play() {
+        if (still) return;
+        stop();
+        void bar.offsetWidth; bar.classList.add('is-running');
+        timer = setTimeout(function () { show(i + 1); play(); }, MS);
+      }
 
-    tabs.forEach(function (t, k) { t.addEventListener('click', function () { show(k); play(); }); });
-    root.addEventListener('mouseenter', stop);
-    root.addEventListener('mouseleave', play);
-    root.addEventListener('focusin', stop);
-    // Only rotate while the card is on screen
-    if ('IntersectionObserver' in window) {
-      new IntersectionObserver(function (e) { e[0].isIntersecting ? play() : stop(); }, { threshold: .35 }).observe(root);
-    } else { play(); }
+      tabs.forEach(function (t, k) { t.addEventListener('click', function () { show(k); play(); }); });
+      root.addEventListener('mouseenter', stop);
+      root.addEventListener('mouseleave', play);
+      root.addEventListener('focusin', stop);
+      if ('IntersectionObserver' in window) {
+        new IntersectionObserver(function (e) { e[0].isIntersecting ? play() : stop(); }, { threshold: .35 }).observe(root);
+      } else { play(); }
+    });
   }
 
   /* ---------- Live GitHub activity ---------- */
@@ -255,7 +244,7 @@
     a.addEventListener('click', function () { setFilter(a.dataset.filterJump); });
   });
   drawContours();
-  initShowcase();
+  initShowcases();
   document.getElementById('statProjects').textContent = PROJECTS.length + document.querySelectorAll('.feature').length;
   initTheme();
   initNav();
