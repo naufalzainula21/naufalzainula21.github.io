@@ -7,13 +7,6 @@
   /* ---------- Projects (edit this list to update the Work section) ---------- */
   var PROJECTS = [
     {
-      cat: 'data', label: 'Data + ML pipeline', year: '2026',
-      title: 'Car Sales Data & ML Pipeline',
-      desc: 'Batch pipeline from Postgres, a Google Sheet and a JSON API through staging and warehouse layers, then trains a selling-price model and ships it to MinIO.',
-      tags: ['PySpark', 'PostgreSQL', 'scikit-learn', 'MinIO'],
-      repo: 'car_machine_learning_pipeline'
-    },
-    {
       cat: 'data', label: 'Data pipeline', year: '2026',
       title: 'Bank Marketing Pipeline',
       desc: 'PySpark ETL that loads bank marketing and transaction data from Postgres and CSV into a Postgres warehouse, with modular extract/transform/load and timestamped logs.',
@@ -109,6 +102,21 @@
     resetRails();
   }
 
+  /* ---------- Chart tooltips (any element with data-tip inside a featured card) ---------- */
+  function initTips() {
+    var tip = document.createElement('div');
+    tip.className = 'viz-tip'; tip.setAttribute('role', 'status');
+    document.body.appendChild(tip);
+    document.querySelectorAll('[data-tip]').forEach(function (el) {
+      el.addEventListener('mousemove', function (e) {
+        tip.textContent = el.dataset.tip; tip.style.left = e.clientX + 'px'; tip.style.top = e.clientY + 'px'; tip.classList.add('is-on');
+      });
+      el.addEventListener('mouseleave', function () { tip.classList.remove('is-on'); });
+    });
+    // size the flow 'data packet' path to the diagram height
+    document.querySelectorAll('.flow').forEach(function (f) { f.style.setProperty('--flow-h', f.offsetHeight + 'px'); });
+  }
+
   /* ---------- Sliders ---------- */
   // Each .rail has a scroll-snapping track, prev/next buttons and a page counter.
   var rails = [];
@@ -164,7 +172,7 @@
     var MS = 6000;
     document.querySelectorAll('.showcase').forEach(function (root) {
       var tabs = root.querySelectorAll('.browser__tab');
-      var shots = root.querySelectorAll('.browser__screen img');
+      var shots = root.querySelectorAll('.browser__screen > img, .browser__screen > .shot');
       var bar = root.querySelector('.browser__progress');
       var cap = root.closest('.feature__visual').querySelector('.feature__caption');
       var i = 0, timer = null;
@@ -295,6 +303,7 @@
   drawContours();
   initShowcases();
   initRails();
+  initTips();
   document.getElementById('statProjects').textContent = PROJECTS.length + document.querySelectorAll('.feature').length;
   initTheme();
   initNav();
