@@ -10,6 +10,7 @@
 }
 [data-theme="dark"] {
   --pos: #338ced; --neg: #eb6263; --zero: #383838;
+  --amber: #fbbf24; --violet: #a78bfa; --sky: #38bdf8; --rose: #fb7185;
   --teal: #2dd4bf; --s1: #338ced; --s2: #e76624; --s3: #00a888;
   --bg: #0b0d10;
   --bg-alt: #111418;
@@ -27,6 +28,7 @@
 }
 [data-theme="light"] {
   --pos: #257de0; --neg: #ec4647; --zero: #d9d9d9;
+  --amber: #b45309; --violet: #6d28d9; --sky: #0369a1; --rose: #be123c;
   --teal: #0f766e; --s1: #257de0; --s2: #f47230; --s3: #00b894;
   --bg: #f6f5f1;
   --bg-alt: #eeede7;
@@ -357,6 +359,45 @@ svg.fill { fill: currentColor; stroke: none; }
 .split__legend b { font-weight: 500; font-size: .74rem; }
 .split__legend span { color: var(--muted); }
 .split__key { width: 10px; height: 10px; border-radius: 3px; display: inline-block; }
+/* Panel building blocks for the generated project cards */
+.issues ul, .checks ul { list-style: none; margin: 0; padding: 0; display: grid; gap: .4rem; }
+.issue { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr) auto; gap: .6rem; align-items: center; padding: .45rem .6rem;
+  border-radius: 9px; background: var(--bg-alt); border: 1px solid var(--line); border-left: 3px solid var(--line); font-size: .76rem; }
+.issue--high { border-left-color: var(--neg); } .issue--mid { border-left-color: var(--fx); } .issue--low { border-left-color: var(--muted); }
+.issue__where { font-size: .7rem; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.issue__what { color: var(--muted); }
+.issue__n { font-size: .7rem; font-weight: 500; white-space: nowrap; }
+.checks li { display: grid; grid-template-columns: 1.1rem 1fr auto; gap: .5rem; align-items: center; font-size: .8rem; padding: .35rem .1rem; border-bottom: 1px dashed var(--line); }
+.checks li:last-child { border-bottom: 0; }
+.checks__ok { color: var(--fx); font-weight: 700; }
+.checks b { font-size: .72rem; font-weight: 500; color: var(--muted); text-align: right; }
+.tlist table, .bus table { width: 100%; border-collapse: collapse; font-size: .76rem; }
+.tlist th, .bus th { text-align: left; font: 500 .66rem var(--font-mono); color: var(--muted); text-transform: uppercase; letter-spacing: .06em; padding: .3rem .4rem; border-bottom: 1px solid var(--line); }
+.tlist td, .bus td { padding: .38rem .4rem; border-bottom: 1px solid var(--line); }
+.tlist td.mono { font-size: .72rem; }
+.tlist tr:last-child td, .bus tr:last-child td { border-bottom: 0; }
+.bus th:not(:first-child), .bus td:not(:first-child) { text-align: center; }
+.bus th, .bus td { padding: .32rem .2rem; }
+.bus th { font-size: .58rem; letter-spacing: .03em; }
+.bus__on { min-width: 1.35rem; height: 1.25rem; }
+.bus td.mono { font-size: .72rem; white-space: nowrap; }
+.bus__on { display: inline-grid; place-items: center; min-width: 1.6rem; height: 1.4rem; padding: 0 .3rem; border-radius: 6px; font: 600 .68rem var(--font-mono);
+  color: var(--text); background: color-mix(in srgb, var(--fx) 22%, transparent); border: 1px solid color-mix(in srgb, var(--fx) 55%, var(--line)); }
+.bus__off { color: var(--line); }
+.star { display: grid; gap: .9rem; }
+.star__facts { display: grid; grid-template-columns: 1fr 1fr; gap: .6rem; }
+.star__fact { padding: .7rem .8rem; border-radius: 10px; border: 1px solid color-mix(in srgb, var(--fx) 60%, var(--line)); background: color-mix(in srgb, var(--fx) 10%, var(--card)); display: grid; gap: .2rem; }
+.star__fact b { font: 600 .82rem var(--font-mono); }
+.star__fact small { font-size: .7rem; color: var(--muted); }
+.star__dims { display: flex; flex-wrap: wrap; gap: .45rem; position: relative; padding-top: .9rem; }
+.star__dims::before { content: ''; position: absolute; top: 0; left: 8%; right: 8%; height: .5rem; border: 1px dashed var(--line); border-bottom: 0; border-radius: 8px 8px 0 0; }
+.star__dim { display: grid; padding: .4rem .55rem; border-radius: 8px; background: var(--bg-alt); border: 1px solid var(--line); }
+.star__dim b { font-size: .7rem; font-weight: 500; }
+.star__dim small { font-size: .64rem; color: var(--muted); }
+.method { display: grid; gap: 1rem; }
+.method__eq { font-size: .78rem; line-height: 1.9; padding: .8rem .9rem; border-radius: 10px; background: var(--bg-alt); border: 1px solid var(--line); }
+.method__eq span { padding: .1rem .35rem; border-radius: 5px; background: var(--card); border: 1px solid var(--line); }
+.method__eq b { padding: .1rem .35rem; border-radius: 5px; color: var(--text); background: color-mix(in srgb, var(--fx) 22%, transparent); border: 1px solid color-mix(in srgb, var(--fx) 60%, var(--line)); }
 .viz-tip { position: fixed; z-index: 80; pointer-events: none; padding: .35rem .55rem; border-radius: 8px; font: 500 .75rem var(--font-mono);
   background: var(--text); color: var(--bg); box-shadow: var(--shadow); transform: translate(-50%, calc(-100% - 10px)); opacity: 0; transition: opacity .12s; }
 .viz-tip.is-on { opacity: 1; }
@@ -373,6 +414,7 @@ svg.fill { fill: currentColor; stroke: none; }
 .rail__track::-webkit-scrollbar { display: none; }
 .rail__track > * { scroll-snap-align: start; min-width: 0; }
 .rail__track:focus-visible { outline-offset: 4px; }
+#featured { align-items: start; }
 #projects { grid-auto-columns: calc((100% - 2rem) / 3); }
 #projects .project, #projects .project--wide { grid-column: auto; }
 .rail__nav { display: flex; justify-content: center; align-items: center; gap: .9rem; margin-top: 1rem; }
@@ -473,6 +515,16 @@ svg.fill { fill: currentColor; stroke: none; }
   .model__stats div { padding: .55rem .6rem; }
   .model__stats b { font-size: 1.05rem; }
   .model__note { margin-top: .4rem; }
+  .issue { grid-template-columns: 1fr auto; }
+  .issue__what { grid-column: 1; grid-row: 2; }
+  .star__facts { grid-template-columns: 1fr; }
+  .bus { overflow-x: auto; }
+  .tlist { overflow-x: auto; }
+  .tlist table { font-size: .7rem; }
+  .tlist th, .tlist td { padding: .3rem .35rem; }
+  .tlist th { font-size: .58rem; letter-spacing: .02em; white-space: nowrap; }
+  .tlist td.mono { white-space: nowrap; }
+  .bus th, .bus td { padding: .3rem .25rem; }
   .flow__stage { grid-template-columns: 1fr; gap: .35rem; }
   .xf { grid-template-columns: auto 1rem minmax(0, 1fr); }
   .xf__from, .xf__to { white-space: normal; justify-self: start; }

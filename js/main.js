@@ -5,65 +5,8 @@
   var GH = 'https://github.com/' + GH_USER + '/';
 
   /* ---------- Projects (edit this list to update the Work section) ---------- */
-  var PROJECTS = [
-    {
-      cat: 'data', label: 'Data pipeline', year: '2026',
-      title: 'PacCafe ETL & Data Quality',
-      desc: 'Consolidates a Postgres database and a Google Sheet into a star-schema warehouse (source → staging → warehouse), with a log database and failed rows stored in MinIO.',
-      tags: ['Python', 'PostgreSQL', 'MinIO', 'Docker'],
-      repo: 'paccafe_data_pipeline_week_4'
-    },
-    {
-      cat: 'data', label: 'Data warehouse', year: '2026', wide: true,
-      title: 'PacBook Data Warehouse',
-      desc: 'Kimball dimensional model for a book retailer, separating OLTP from analytics with an automated ELT pipeline and documented test scenarios.',
-      tags: ['Kimball', 'ELT', 'PostgreSQL'],
-      repo: 'pacbook_optional_project'
-    },
-    {
-      cat: 'data', label: 'Data warehouse design', year: '2026', wide: true,
-      title: 'Olist E-Commerce Data Warehouse',
-      desc: 'Kimball dimensional model for Brazil\'s largest online marketplace (about 100k orders, 2016–2018): three business processes, seven dimensions and four fact tables, tied together with a bus matrix.',
-      tags: ['Kimball', 'Star schema', 'Bus matrix'],
-      article: 'https://medium.com/@naufalzainula21/data-warehouse-design-for-olist-e-commerce-platform-732d8e72f904'
-    },
-    {
-      cat: 'data', label: 'Database design', year: '2026', wide: true,
-      title: 'Used Car Marketplace Database',
-      desc: 'Normalised relational database for a used car marketplace, with complex SQL queries and Python-generated data. Final project, SQL course at Pacmann Academy.',
-      tags: ['PostgreSQL', 'SQL', 'Python'],
-      repo: 'used_car_marketplace',
-      article: 'https://medium.com/@naufalzainula21/building-a-relational-database-for-a-used-car-marketplace-8c0aca06f409'
-    },
-    {
-      cat: 'gis', label: 'Spatial analysis', year: '2026', wide: true,
-      title: 'Housing Price & Volume — Indonesia',
-      desc: 'Price gradients and listing concentration across 14 Indonesian cities, with a kecamatan-level deep dive into DKI Jakarta: choropleths, affordability index and MRT proximity premium.',
-      tags: ['GeoPandas', 'Choropleth', 'EDA'],
-      repo: 'housing_price_and_volume_indonesia'
-    },
-    {
-      cat: 'gis', label: 'Mining dashboard', year: '2026', wide: true,
-      title: 'Nickel Mining Operations Dashboard',
-      desc: 'Self-contained dashboard modelled on my survey work in Morowali: production, ore flow, equipment and environmental monitoring in day / week / month views (generated sample data).',
-      tags: ['Python', 'HTML/CSS/JS', 'Zero dependencies'],
-      repo: 'mining-portfolio'
-    },
-    {
-      cat: 'gis', label: 'Urban mobility', year: '2026', wide: true,
-      title: 'NYC Citi Bike Analysis',
-      desc: 'Urban mobility analysis of NYC Citi Bike trips: when and where people ride, mapped at station level.',
-      tags: ['Python', 'GeoPandas', 'Folium'],
-      repo: 'nyc-citibike-analysis',
-      article: 'https://medium.com/@naufalzainula21/uncovering-nycs-bike-share-patterns-a-data-science-approach-to-urban-mobility-451d4e57be48'
-    },
-    {
-      cat: 'gis', label: 'Bachelor thesis', year: '2024', wide: true,
-      title: 'Land Value & the Al-Jabbar Mosque',
-      desc: 'Identified land-price changes after the Al-Jabbar Mosque was built in Gedebage, Bandung, using the Hedonic Pricing Method. Institut Teknologi Bandung.',
-      tags: ['Hedonic pricing', 'GIS', 'Urban planning']
-    }
-  ];
+  // Every project is now a featured card in index.html; add small cards here if needed.
+  var PROJECTS = [];
 
   var ICON_GH = '<svg viewBox="0 0 24 24" class="fill"><path d="M12 .5a11.5 11.5 0 0 0-3.6 22.4c.6.1.8-.3.8-.6v-2c-3.2.7-3.9-1.5-3.9-1.5-.5-1.3-1.3-1.7-1.3-1.7-1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.3.7-1.6-2.6-.3-5.3-1.3-5.3-5.7 0-1.3.5-2.3 1.2-3.1-.1-.3-.5-1.5.1-3.1 0 0 1-.3 3.2 1.2a11 11 0 0 1 5.8 0c2.2-1.5 3.2-1.2 3.2-1.2.6 1.6.2 2.8.1 3.1.8.8 1.2 1.8 1.2 3.1 0 4.4-2.7 5.4-5.3 5.7.4.4.8 1.1.8 2.2v3.2c0 .3.2.7.8.6A11.5 11.5 0 0 0 12 .5z"/></svg>';
   var ICON_MEDIUM = '<svg viewBox="0 0 24 24" class="fill"><circle cx="6.6" cy="12" r="5.6"/><ellipse cx="16" cy="12" rx="2.7" ry="5.3"/><ellipse cx="21.4" cy="12" rx="1.05" ry="4.7"/></svg>';

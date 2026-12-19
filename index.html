@@ -490,6 +490,395 @@
                 </div>
               </div>
             </article>
+
+            <article class="card feature" data-cat="data" style="--fx: var(--amber)">
+              <div class="feature__info">
+                <div class="project__top">
+                  <span class="project__cat" data-c="fx">Data engineering · ETL + data quality</span>
+                  <span class="feature__badge">Failed rows saved to MinIO</span>
+                </div>
+                <h3 class="feature__title">PacCafe ETL &amp; Data Quality</h3>
+                <p class="feature__lede">Profiles a café chain's Postgres database, flags every quality issue, then consolidates it with a Google Sheet of store branches into a star-schema warehouse.</p>
+                <ul class="feature__list">
+                  <li><b>Profile</b> shapes, types and values to JSON reports</li>
+                  <li><b>Validate</b> missing, dates, numbers, negatives</li>
+                  <li><b>Pipeline</b> source → staging → warehouse with upserts</li>
+                  <li><b>Recovery</b> failed rows saved as CSV in MinIO</li>
+                </ul>
+              </div>
+
+              <div class="feature__visual">
+                <div class="browser showcase">
+                  <div class="browser__bar">
+                    <span class="browser__dots" aria-hidden="true"><i></i><i></i><i></i></span>
+                    <div class="browser__tabs" role="tablist" aria-label="Project views"><button class="browser__tab is-active" role="tab" aria-selected="true">Flow</button><button class="browser__tab" role="tab" aria-selected="false">Quality</button><button class="browser__tab" role="tab" aria-selected="false">Output</button></div>
+                    <span class="browser__file mono">python pipeline.py</span>
+                  </div>
+                  <div class="browser__screen viz-screen">
+                    <div class="shot is-active" data-caption="Flow — two sources, staging, a star schema, logs and an error bucket"><ol class="flow" aria-label="Pipeline stages"><li class="flow__stage" style="--i:0"><span class="flow__dot" aria-hidden="true"></span><div class="flow__head"><b>Sources</b><small>extract</small></div><div class="flow__chips"><span>Postgres · 6 tables</span><span>Google Sheet · 3 branches</span></div></li><li class="flow__stage" style="--i:1"><span class="flow__dot" aria-hidden="true"></span><div class="flow__head"><b>staging</b><small>Postgres</small></div><div class="flow__chips"><span>7 raw tables</span></div></li><li class="flow__stage" style="--i:2"><span class="flow__dot" aria-hidden="true"></span><div class="flow__head"><b>warehouse</b><small>star schema</small></div><div class="flow__chips"><span>5 dimensions</span><span>2 facts</span><span>UUID keys</span></div></li><li class="flow__stage" style="--i:3"><span class="flow__dot" aria-hidden="true"></span><div class="flow__head"><b>On failure</b><small>MinIO</small></div><div class="flow__chips"><span>error-staging/</span><span>error-warehouse/</span></div></li></ol><p class="flow__log mono"><span></span>log.etl_log · every step recorded</p></div>
+                    <div class="shot" data-caption="Quality — issues found while profiling the source"><div class="issues"><p class="corr__title">Source data issues found</p><ul><li class="issue issue--high"><span class="issue__where mono">orders.customer_id</span><span class="issue__what">missing values</span><b class="issue__n mono">250 · 24.75%</b></li><li class="issue issue--mid"><span class="issue__where mono">products prices</span><span class="issue__what">stored as &quot;$&quot; text</span><b class="issue__n mono">unit + cost</b></li><li class="issue issue--mid"><span class="issue__where mono">products prices</span><span class="issue__what">negative values</span><b class="issue__n mono">2 unit · 3 cost</b></li><li class="issue issue--low"><span class="issue__where mono">customers.loyalty_points</span><span class="issue__what">negative values</span><b class="issue__n mono">4 rows</b></li><li class="issue issue--low"><span class="issue__where mono">customers.phone</span><span class="issue__what">missing values</span><b class="issue__n mono">4 · 1.96%</b></li></ul><p class="model__note model__note--tight">From quality_report.json · checks: missing, date, numeric, negative.</p></div></div>
+                    <div class="shot" data-caption="Output — rows loaded into the warehouse"><div class="model"><div class="model__stats"><div><b>3,022</b><span>fct_order rows</span></div><div><b>162</b><span>fct_inventory rows</span></div><div><b>204</b><span>customers</span></div></div><div class="tlist"><p class="corr__title">Warehouse tables</p><table><thead><tr><th>Table</th><th>Rows</th></tr></thead><tbody><tr><td class="mono">dim_customers</td><td>204</td></tr><tr><td class="mono">dim_employees</td><td>103</td></tr><tr><td class="mono">dim_products</td><td>54</td></tr><tr><td class="mono">dim_store_branch</td><td>3</td></tr><tr><td class="mono">dim_date</td><td>29,220</td></tr></tbody></table></div></div></div>
+                    <span class="browser__progress" aria-hidden="true"></span>
+                  </div>
+                </div>
+                <p class="feature__caption mono">Flow — two sources, staging, a star schema, logs and an error bucket</p>
+              </div>
+
+              <div class="feature__meta">
+                <div class="arch" aria-label="How it is built">
+                  <span class="arch__node">Postgres + Sheet<small>sources</small></span>
+                  <span class="arch__arrow" aria-hidden="true"></span>
+                  <span class="arch__node">Python + Pandas<small>Docker</small></span>
+                  <span class="arch__arrow" aria-hidden="true"></span>
+                  <span class="arch__node">Postgres DW<small>star schema</small></span>
+                </div>
+                <div class="chips"><span>Python</span><span>Pandas</span><span>PostgreSQL</span><span>SQLAlchemy</span><span>Pangres</span><span>gspread</span><span>MinIO</span><span>Docker</span></div>
+                <div class="project__links">
+                  <a href="https://github.com/naufalzainula21/paccafe_data_pipeline_week_4" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" class="fill"><path d="M12 .5a11.5 11.5 0 0 0-3.6 22.4c.6.1.8-.3.8-.6v-2c-3.2.7-3.9-1.5-3.9-1.5-.5-1.3-1.3-1.7-1.3-1.7-1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.3.7-1.6-2.6-.3-5.3-1.3-5.3-5.7 0-1.3.5-2.3 1.2-3.1-.1-.3-.5-1.5.1-3.1 0 0 1-.3 3.2 1.2a11 11 0 0 1 5.8 0c2.2-1.5 3.2-1.2 3.2-1.2.6 1.6.2 2.8.1 3.1.8.8 1.2 1.8 1.2 3.1 0 4.4-2.7 5.4-5.3 5.7.4.4.8 1.1.8 2.2v3.2c0 .3.2.7.8.6A11.5 11.5 0 0 0 12 .5z"/></svg>Pipeline code</a>
+                  <a href="https://github.com/naufalzainula21/paccafe_data_pipeline" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" class="fill"><path d="M12 .5a11.5 11.5 0 0 0-3.6 22.4c.6.1.8-.3.8-.6v-2c-3.2.7-3.9-1.5-3.9-1.5-.5-1.3-1.3-1.7-1.3-1.7-1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.3.7-1.6-2.6-.3-5.3-1.3-5.3-5.7 0-1.3.5-2.3 1.2-3.1-.1-.3-.5-1.5.1-3.1 0 0 1-.3 3.2 1.2a11 11 0 0 1 5.8 0c2.2-1.5 3.2-1.2 3.2-1.2.6 1.6.2 2.8.1 3.1.8.8 1.2 1.8 1.2 3.1 0 4.4-2.7 5.4-5.3 5.7.4.4.8 1.1.8 2.2v3.2c0 .3.2.7.8.6A11.5 11.5 0 0 0 12 .5z"/></svg>Quality check code</a>
+                </div>
+              </div>
+            </article>
+
+            <article class="card feature feature--flip feature--flip-wide" data-cat="data" style="--fx: var(--violet)">
+              <div class="feature__info">
+                <div class="project__top">
+                  <span class="project__cat" data-c="fx">Data warehouse · ELT</span>
+                  <span class="feature__badge">dbt + Luigi</span>
+                </div>
+                <h3 class="feature__title">PacBook Data Warehouse</h3>
+                <p class="feature__lede">Kimball warehouse for a book retailer: 15 OLTP tables copied to staging with Python, modelled into a star schema with dbt, and orchestrated end to end by Luigi.</p>
+                <ul class="feature__list">
+                  <li><b>Model</b> 5 dimensions, 2 fact tables</li>
+                  <li><b>History</b> customer addresses as SCD Type 2</li>
+                  <li><b>Lifecycle</b> an accumulating snapshot per order</li>
+                  <li><b>Tests</b> unique, not-null, referential integrity</li>
+                </ul>
+              </div>
+
+              <div class="feature__visual">
+                <div class="browser showcase">
+                  <div class="browser__bar">
+                    <span class="browser__dots" aria-hidden="true"><i></i><i></i><i></i></span>
+                    <div class="browser__tabs" role="tablist" aria-label="Project views"><button class="browser__tab is-active" role="tab" aria-selected="true">Star schema</button><button class="browser__tab" role="tab" aria-selected="false">Pipeline</button><button class="browser__tab" role="tab" aria-selected="false">Results</button></div>
+                    <span class="browser__file mono">luigi PacBookPipeline</span>
+                  </div>
+                  <div class="browser__screen viz-screen">
+                    <div class="shot is-active" data-caption="Star schema — two facts sharing five dimensions"><div class="star">
+        <div class="star__facts"><div class="star__fact"><b>fct_order_line</b><small>one row per book per order · transaction</small></div><div class="star__fact"><b>fct_order_fulfillment</b><small>one row per order · accumulating snapshot</small></div></div>
+        <div class="star__dims"><span class="star__dim"><b class="mono">dim_customer</b><small>SCD Type 2</small></span><span class="star__dim"><b class="mono">dim_book</b><small>SCD Type 1</small></span><span class="star__dim"><b class="mono">dim_date</b><small>× 5 roles</small></span><span class="star__dim"><b class="mono">dim_shipping_method</b><small>SCD Type 1</small></span><span class="star__dim"><b class="mono">dim_order_status</b><small>SCD Type 1</small></span></div>
+        <p class="model__note model__note--tight">Order price lives in the fact table, so book changes never rewrite revenue history.</p></div></div>
+                    <div class="shot" data-caption="Pipeline — four Luigi tasks, extract-load then dbt"><ol class="flow" aria-label="Pipeline stages"><li class="flow__stage" style="--i:0"><span class="flow__dot" aria-hidden="true"></span><div class="flow__head"><b>ExtractLoadTask</b><small>Python</small></div><div class="flow__chips"><span>15 tables</span><span>public → staging</span></div></li><li class="flow__stage" style="--i:1"><span class="flow__dot" aria-hidden="true"></span><div class="flow__head"><b>RunDbtTask</b><small>dbt</small></div><div class="flow__chips"><span>stg_* views</span><span>dim_* + fct_* tables</span></div></li><li class="flow__stage" style="--i:2"><span class="flow__dot" aria-hidden="true"></span><div class="flow__head"><b>RunDbtTestTask</b><small>dbt test</small></div><div class="flow__chips"><span>unique</span><span>not null</span><span>relationships</span></div></li><li class="flow__stage" style="--i:3"><span class="flow__dot" aria-hidden="true"></span><div class="flow__head"><b>PacBookPipeline</b><small>Luigi</small></div><div class="flow__chips"><span>end-to-end entry point</span></div></li></ol><p class="flow__log mono"><span></span>tested: initial load · SCD change · new data</p></div>
+                    <div class="shot" data-caption="Results — initial load and test checks"><div class="model"><div class="model__stats"><div><b>15,400</b><span>order lines</span></div><div><b>7,545</b><span>orders</span></div><div><b>11,127</b><span>books</span></div></div><div class="checks"><p class="corr__title">Initial load checks</p><ul><li><span class="checks__ok" aria-hidden="true">✓</span><span>All 15 tables extracted to staging</span><b class="mono">pass</b></li><li><span class="checks__ok" aria-hidden="true">✓</span><span>NULL foreign keys in fct_order_line</span><b class="mono">0</b></li><li><span class="checks__ok" aria-hidden="true">✓</span><span>Duplicate primary keys</span><b class="mono">0</b></li><li><span class="checks__ok" aria-hidden="true">✓</span><span>Order dates missing from dim_date</span><b class="mono">0</b></li><li><span class="checks__ok" aria-hidden="true">✓</span><span>Luigi tasks</span><b class="mono">4 / 4</b></li></ul></div></div></div>
+                    <span class="browser__progress" aria-hidden="true"></span>
+                  </div>
+                </div>
+                <p class="feature__caption mono">Star schema — two facts sharing five dimensions</p>
+              </div>
+
+              <div class="feature__meta">
+                <div class="arch" aria-label="How it is built">
+                  <span class="arch__node">Postgres OLTP<small>15 tables</small></span>
+                  <span class="arch__arrow" aria-hidden="true"></span>
+                  <span class="arch__node">Python → dbt<small>Luigi</small></span>
+                  <span class="arch__arrow" aria-hidden="true"></span>
+                  <span class="arch__node">Warehouse<small>star schema</small></span>
+                </div>
+                <div class="chips"><span>PostgreSQL</span><span>dbt</span><span>Luigi</span><span>Python</span><span>psycopg2</span><span>Docker</span><span>SCD Type 2</span></div>
+                <div class="project__links">
+                  <a href="https://github.com/naufalzainula21/pacbook_optional_project" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" class="fill"><path d="M12 .5a11.5 11.5 0 0 0-3.6 22.4c.6.1.8-.3.8-.6v-2c-3.2.7-3.9-1.5-3.9-1.5-.5-1.3-1.3-1.7-1.3-1.7-1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.3.7-1.6-2.6-.3-5.3-1.3-5.3-5.7 0-1.3.5-2.3 1.2-3.1-.1-.3-.5-1.5.1-3.1 0 0 1-.3 3.2 1.2a11 11 0 0 1 5.8 0c2.2-1.5 3.2-1.2 3.2-1.2.6 1.6.2 2.8.1 3.1.8.8 1.2 1.8 1.2 3.1 0 4.4-2.7 5.4-5.3 5.7.4.4.8 1.1.8 2.2v3.2c0 .3.2.7.8.6A11.5 11.5 0 0 0 12 .5z"/></svg>Code</a>
+                </div>
+              </div>
+            </article>
+
+            <article class="card feature" data-cat="data" style="--fx: var(--sky)">
+              <div class="feature__info">
+                <div class="project__top">
+                  <span class="project__cat" data-c="fx">Data warehouse design</span>
+                  <span class="feature__badge">Kimball · constellation schema</span>
+                </div>
+                <h3 class="feature__title">Olist E-Commerce Data Warehouse</h3>
+                <p class="feature__lede">Dimensional model for Brazil's largest online marketplace — about 100k orders from 2016 to 2018 — written up as a step-by-step guide on Medium.</p>
+                <ul class="feature__list">
+                  <li><b>Processes</b> sales, fulfillment, customer reviews</li>
+                  <li><b>Facts</b> 3 transaction + 1 accumulating snapshot</li>
+                  <li><b>Dimensions</b> 7, three fully conformed</li>
+                  <li><b>Analysis</b> delivery, sales and reviews side by side</li>
+                </ul>
+              </div>
+
+              <div class="feature__visual">
+                <div class="browser showcase">
+                  <div class="browser__bar">
+                    <span class="browser__dots" aria-hidden="true"><i></i><i></i><i></i></span>
+                    <div class="browser__tabs" role="tablist" aria-label="Project views"><button class="browser__tab is-active" role="tab" aria-selected="true">Bus matrix</button><button class="browser__tab" role="tab" aria-selected="false">Facts</button><button class="browser__tab" role="tab" aria-selected="false">Questions</button></div>
+                    <span class="browser__file mono">medium.com/@naufalzainula21</span>
+                  </div>
+                  <div class="browser__screen viz-screen">
+                    <div class="shot is-active" data-caption="Bus matrix — which dimensions each fact table uses"><div class="bus"><table><thead><tr><th>fact_</th><th>date</th><th>customer</th><th>seller</th><th>product</th><th>payment</th><th>status</th><th>geo</th></tr></thead><tbody><tr><td class="mono">order_items</td><td><span class="bus__on">✓</span></td><td><span class="bus__on">✓</span></td><td><span class="bus__on">✓</span></td><td><span class="bus__on">✓</span></td><td><span class="bus__off">—</span></td><td><span class="bus__on">✓</span></td><td><span class="bus__on">✓</span></td></tr><tr><td class="mono">order_fulfillment</td><td><span class="bus__on">×5</span></td><td><span class="bus__on">✓</span></td><td><span class="bus__off">—</span></td><td><span class="bus__off">—</span></td><td><span class="bus__off">—</span></td><td><span class="bus__on">✓</span></td><td><span class="bus__on">✓</span></td></tr><tr><td class="mono">order_payments</td><td><span class="bus__on">✓</span></td><td><span class="bus__on">✓</span></td><td><span class="bus__off">—</span></td><td><span class="bus__off">—</span></td><td><span class="bus__on">✓</span></td><td><span class="bus__off">—</span></td><td><span class="bus__on">✓</span></td></tr><tr><td class="mono">order_reviews</td><td><span class="bus__on">×2</span></td><td><span class="bus__on">✓</span></td><td><span class="bus__on">✓</span></td><td><span class="bus__on">✓</span></td><td><span class="bus__off">—</span></td><td><span class="bus__off">—</span></td><td><span class="bus__on">✓</span></td></tr></tbody></table><p class="model__note model__note--tight">×N = role-playing date (e.g. purchase, approved, shipped, delivered, estimated). Fully conformed: date, customer, geography.</p></div></div>
+                    <div class="shot" data-caption="Facts — grain and measures for each fact table"><div class="tlist"><p class="corr__title">Fact tables</p><table><thead><tr><th>Fact</th><th>Type</th><th>Grain</th><th>Measures</th></tr></thead><tbody><tr><td class="mono">order_items</td><td>transaction</td><td>order item</td><td>price, freight</td></tr><tr><td class="mono">order_fulfillment</td><td>accumulating</td><td>order</td><td>days to ship, is_late</td></tr><tr><td class="mono">order_payments</td><td>transaction</td><td>payment</td><td>value, installments</td></tr><tr><td class="mono">order_reviews</td><td>transaction</td><td>review</td><td>score, response days</td></tr></tbody></table></div></div>
+                    <div class="shot" data-caption="Questions — cross-process analysis the design enables"><div class="checks"><p class="corr__title">Cross-process analysis</p><ul><li><span class="checks__ok" aria-hidden="true">✓</span><span>Delivery performance vs sales by category</span><b class="mono">items × fulfillment</b></li><li><span class="checks__ok" aria-hidden="true">✓</span><span>Price vs review score</span><b class="mono">items × reviews</b></li><li><span class="checks__ok" aria-hidden="true">✓</span><span>Late deliveries vs satisfaction</span><b class="mono">fulfillment × reviews</b></li><li><span class="checks__ok" aria-hidden="true">✓</span><span>Buying behaviour by payment method</span><b class="mono">payments × items</b></li></ul></div></div>
+                    <span class="browser__progress" aria-hidden="true"></span>
+                  </div>
+                </div>
+                <p class="feature__caption mono">Bus matrix — which dimensions each fact table uses</p>
+              </div>
+
+              <div class="feature__meta">
+                <div class="arch" aria-label="How it is built">
+                  <span class="arch__node">~100k orders<small>source CSVs</small></span>
+                  <span class="arch__arrow" aria-hidden="true"></span>
+                  <span class="arch__node">Kimball design<small>4-step process</small></span>
+                  <span class="arch__arrow" aria-hidden="true"></span>
+                  <span class="arch__node">Constellation<small>4 facts · 7 dims</small></span>
+                </div>
+                <div class="chips"><span>Kimball</span><span>Star schema</span><span>Bus matrix</span><span>SCD</span><span>Role-playing dimensions</span></div>
+                <div class="project__links">
+                  <a href="https://medium.com/@naufalzainula21/data-warehouse-design-for-olist-e-commerce-platform-732d8e72f904" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" class="fill"><circle cx="6.6" cy="12" r="5.6"/><ellipse cx="16" cy="12" rx="2.7" ry="5.3"/><ellipse cx="21.4" cy="12" rx="1.05" ry="4.7"/></svg>Read on Medium</a>
+                </div>
+              </div>
+            </article>
+
+            <article class="card feature feature--flip feature--flip-wide" data-cat="data" style="--fx: var(--rose)">
+              <div class="feature__info">
+                <div class="project__top">
+                  <span class="project__cat" data-c="fx">Database design · SQL</span>
+                  <span class="feature__badge">3NF · 8 tables</span>
+                </div>
+                <h3 class="feature__title">Used Car Marketplace Database</h3>
+                <p class="feature__lede">Relational database for a used-car marketplace where people list cars, search by location and place bids — normalised to 3NF in PostgreSQL and filled with Python-generated data.</p>
+                <ul class="feature__list">
+                  <li><b>Schema</b> 4 reference + 4 core tables</li>
+                  <li><b>Bidding</b> optional per ad, many bids each</li>
+                  <li><b>Location</b> cities with coordinates for nearby search</li>
+                  <li><b>Analytics</b> window functions over prices and bids</li>
+                </ul>
+              </div>
+
+              <div class="feature__visual">
+                <div class="browser showcase">
+                  <div class="browser__bar">
+                    <span class="browser__dots" aria-hidden="true"><i></i><i></i><i></i></span>
+                    <div class="browser__tabs" role="tablist" aria-label="Project views"><button class="browser__tab is-active" role="tab" aria-selected="true">ERD</button><button class="browser__tab" role="tab" aria-selected="false">Queries</button><button class="browser__tab" role="tab" aria-selected="false">Data</button></div>
+                    <span class="browser__file mono">queries.sql</span>
+                  </div>
+                  <div class="browser__screen viz-screen">
+                    <img class="is-active" src="assets/projects/usedcar-erd.webp" data-caption="ERD — eight tables and their keys" alt="Entity relationship diagram with brands, models, body types, cities, users, products, ads and bids" loading="lazy" width="801" height="701" style="object-fit:contain;object-position:center;background:#fff">
+                    <div class="shot" data-caption="Queries — the five analytical questions answered in SQL"><div class="tlist"><p class="corr__title">Analytical queries</p><table><thead><tr><th>#</th><th>Question</th><th>Technique</th></tr></thead><tbody><tr><td class="mono">Q1</td><td>Most popular models by bid count</td><td>GROUP BY</td></tr><tr><td class="mono">Q2</td><td>Car price vs city average</td><td>AVG() OVER</td></tr><tr><td class="mono">Q3</td><td>Each bid vs the next bid on an ad</td><td>LEAD()</td></tr><tr><td class="mono">Q4</td><td>Price vs average bid, last 6 months</td><td>CTE + %</td></tr><tr><td class="mono">Q5</td><td>6-month average bid per model</td><td>window</td></tr></tbody></table></div></div>
+                    <div class="shot" data-caption="Data — rows generated with Python and Faker"><div class="model"><div class="model__stats"><div><b>303</b><span>rows in total</span></div><div><b>60</b><span>bids</span></div><div><b>100</b><span>users</span></div></div><div class="tlist"><p class="corr__title">Rows per table</p><table><thead><tr><th>Table</th><th>Rows</th></tr></thead><tbody><tr><td class="mono">users</td><td>100</td></tr><tr><td class="mono">bids</td><td>60</td></tr><tr><td class="mono">products</td><td>50</td></tr><tr><td class="mono">ads</td><td>50</td></tr><tr><td class="mono">cities</td><td>15</td></tr><tr><td class="mono">models</td><td>10</td></tr><tr><td class="mono">body_types</td><td>5</td></tr><tr><td class="mono">brands</td><td>4</td></tr></tbody></table></div></div></div>
+                    <span class="browser__progress" aria-hidden="true"></span>
+                  </div>
+                </div>
+                <p class="feature__caption mono">ERD — eight tables and their keys</p>
+              </div>
+
+              <div class="feature__meta">
+                <div class="arch" aria-label="How it is built">
+                  <span class="arch__node">Python + Faker<small>sample data</small></span>
+                  <span class="arch__arrow" aria-hidden="true"></span>
+                  <span class="arch__node">PostgreSQL<small>3NF schema</small></span>
+                  <span class="arch__arrow" aria-hidden="true"></span>
+                  <span class="arch__node">SQL<small>window functions</small></span>
+                </div>
+                <div class="chips"><span>PostgreSQL</span><span>SQL</span><span>Python</span><span>Faker</span><span>pgAdmin</span></div>
+                <div class="project__links">
+                  <a href="https://github.com/naufalzainula21/used_car_marketplace" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" class="fill"><path d="M12 .5a11.5 11.5 0 0 0-3.6 22.4c.6.1.8-.3.8-.6v-2c-3.2.7-3.9-1.5-3.9-1.5-.5-1.3-1.3-1.7-1.3-1.7-1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.3.7-1.6-2.6-.3-5.3-1.3-5.3-5.7 0-1.3.5-2.3 1.2-3.1-.1-.3-.5-1.5.1-3.1 0 0 1-.3 3.2 1.2a11 11 0 0 1 5.8 0c2.2-1.5 3.2-1.2 3.2-1.2.6 1.6.2 2.8.1 3.1.8.8 1.2 1.8 1.2 3.1 0 4.4-2.7 5.4-5.3 5.7.4.4.8 1.1.8 2.2v3.2c0 .3.2.7.8.6A11.5 11.5 0 0 0 12 .5z"/></svg>Code</a>
+                  <a href="https://medium.com/@naufalzainula21/building-a-relational-database-for-a-used-car-marketplace-8c0aca06f409" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" class="fill"><circle cx="6.6" cy="12" r="5.6"/><ellipse cx="16" cy="12" rx="2.7" ry="5.3"/><ellipse cx="21.4" cy="12" rx="1.05" ry="4.7"/></svg>Read on Medium</a>
+                </div>
+              </div>
+            </article>
+
+            <article class="card feature" data-cat="gis" style="--fx: var(--accent)">
+              <div class="feature__info">
+                <div class="project__top">
+                  <span class="project__cat" data-c="fx">GIS · spatial analysis</span>
+                  <span class="feature__badge">1,817 listings · 14 cities</span>
+                </div>
+                <h3 class="feature__title">Housing Price &amp; Volume — Indonesia</h3>
+                <p class="feature__lede">Price gradients and listing hot-spots across 14 Indonesian cities, with a district-level deep dive into Jakarta. Built for the Datakota Urban Data Scientist assessment (2025).</p>
+                <ul class="feature__list">
+                  <li><b>Maps</b> land price, listing price, activity</li>
+                  <li><b>Affordability</b> years of minimum wage to buy a home</li>
+                  <li><b>Transit</b> MRT distance vs land value, r = −0.50</li>
+                  <li><b>Strategy</b> a quadrant of underpriced districts</li>
+                </ul>
+              </div>
+
+              <div class="feature__visual">
+                <div class="browser showcase">
+                  <div class="browser__bar">
+                    <span class="browser__dots" aria-hidden="true"><i></i><i></i><i></i></span>
+                    <div class="browser__tabs" role="tablist" aria-label="Project views"><button class="browser__tab is-active" role="tab" aria-selected="true">Price map</button><button class="browser__tab" role="tab" aria-selected="false">Affordability</button><button class="browser__tab" role="tab" aria-selected="false">MRT</button></div>
+                    <span class="browser__file mono">Report_Notebook_Final.ipynb</span>
+                  </div>
+                  <div class="browser__screen">
+                    <img class="is-active" src="assets/projects/housing-market-map.webp" data-caption="Price map — land value, listing price and activity per kecamatan" alt="Three Jakarta choropleth maps: median land price per square metre, median listing price and number of listings per district" loading="lazy" width="1400" height="608" style="object-fit:contain;object-position:center;background:#fff">
+                    <img src="assets/projects/housing-affordability.webp" data-caption="Affordability — years of minimum wage (UMP) to buy the median home" alt="Jakarta map of years of minimum wage needed to afford the median house, by district" loading="lazy" width="1000" height="1024" style="object-fit:contain;object-position:center;background:#fff">
+                    <img src="assets/projects/housing-mrt.webp" data-caption="MRT — land value falls with distance to the nearest station (r = −0.50)" alt="Map of distance to nearest MRT station and scatter plot of land price against distance" loading="lazy" width="1400" height="658" style="object-fit:contain;object-position:center;background:#fff">
+                    <span class="browser__progress" aria-hidden="true"></span>
+                  </div>
+                </div>
+                <p class="feature__caption mono">Price map — land value, listing price and activity per kecamatan</p>
+              </div>
+
+              <div class="feature__meta">
+                <div class="arch" aria-label="How it is built">
+                  <span class="arch__node">Listings + BIG<small>boundaries</small></span>
+                  <span class="arch__arrow" aria-hidden="true"></span>
+                  <span class="arch__node">GeoPandas<small>join + metrics</small></span>
+                  <span class="arch__arrow" aria-hidden="true"></span>
+                  <span class="arch__node">Maps + charts<small>per kecamatan</small></span>
+                </div>
+                <div class="chips"><span>Python</span><span>GeoPandas</span><span>Shapely</span><span>geopy</span><span>Matplotlib</span><span>Choropleth</span></div>
+                <div class="project__links">
+                  <a href="https://github.com/naufalzainula21/housing_price_and_volume_indonesia" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" class="fill"><path d="M12 .5a11.5 11.5 0 0 0-3.6 22.4c.6.1.8-.3.8-.6v-2c-3.2.7-3.9-1.5-3.9-1.5-.5-1.3-1.3-1.7-1.3-1.7-1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.3.7-1.6-2.6-.3-5.3-1.3-5.3-5.7 0-1.3.5-2.3 1.2-3.1-.1-.3-.5-1.5.1-3.1 0 0 1-.3 3.2 1.2a11 11 0 0 1 5.8 0c2.2-1.5 3.2-1.2 3.2-1.2.6 1.6.2 2.8.1 3.1.8.8 1.2 1.8 1.2 3.1 0 4.4-2.7 5.4-5.3 5.7.4.4.8 1.1.8 2.2v3.2c0 .3.2.7.8.6A11.5 11.5 0 0 0 12 .5z"/></svg>Code</a>
+                </div>
+              </div>
+            </article>
+
+            <article class="card feature feature--flip feature--flip-wide" data-cat="gis" style="--fx: var(--sky)">
+              <div class="feature__info">
+                <div class="project__top">
+                  <span class="project__cat" data-c="fx">Urban mobility · GIS</span>
+                  <span class="feature__badge">2.1M trips</span>
+                </div>
+                <h3 class="feature__title">NYC Citi Bike Analysis</h3>
+                <p class="feature__lede">What 2.1 million Citi Bike trips from February 2024 show about how New York moves — mapped at station level and written up on Medium.</p>
+                <ul class="feature__list">
+                  <li><b>Data</b> 2,118,148 trips, 2,138 stations</li>
+                  <li><b>Time</b> weekday commute peaks, busiest at 5 PM</li>
+                  <li><b>Space</b> Manhattan stations carry the most trips</li>
+                  <li><b>Riders</b> members vs casual riders compared</li>
+                </ul>
+              </div>
+
+              <div class="feature__visual">
+                <div class="browser showcase">
+                  <div class="browser__bar">
+                    <span class="browser__dots" aria-hidden="true"><i></i><i></i><i></i></span>
+                    <div class="browser__tabs" role="tablist" aria-label="Project views"><button class="browser__tab is-active" role="tab" aria-selected="true">Density</button><button class="browser__tab" role="tab" aria-selected="false">Riders</button><button class="browser__tab" role="tab" aria-selected="false">Findings</button></div>
+                    <span class="browser__file mono">mobility_analysis.ipynb</span>
+                  </div>
+                  <div class="browser__screen viz-screen">
+                    <img class="is-active" src="assets/projects/citibike-density.webp" data-caption="Density — where trips start across the city" alt="Heatmap of Citi Bike trip density over New York City, strongest in Midtown Manhattan" loading="lazy" width="1100" height="974">
+                    <img src="assets/projects/citibike-members.webp" data-caption="Riders — member and casual trip heatmap" alt="Heatmap of member and casual rider trips across Manhattan, Brooklyn and Queens" loading="lazy" width="1100" height="954">
+                    <div class="shot" data-caption="Findings — headline numbers from the notebook output"><div class="model"><div class="model__stats"><div><b>2,118,148</b><span>trips</span></div><div><b>10.8 min</b><span>average trip</span></div><div><b>7.9 min</b><span>median trip</span></div></div><div class="checks"><p class="corr__title">Highlights</p><ul><li><span class="checks__ok" aria-hidden="true">✓</span><span>Busiest hour</span><b class="mono">17:00</b></li><li><span class="checks__ok" aria-hidden="true">✓</span><span>Busiest station</span><b class="mono">W 21 St &amp; 6 Ave</b></li><li><span class="checks__ok" aria-hidden="true">✓</span><span>Stations covered</span><b class="mono">2,138</b></li><li><span class="checks__ok" aria-hidden="true">✓</span><span>Period</span><b class="mono">Feb 2024</b></li></ul></div></div></div>
+                    <span class="browser__progress" aria-hidden="true"></span>
+                  </div>
+                </div>
+                <p class="feature__caption mono">Density — where trips start across the city</p>
+              </div>
+
+              <div class="feature__meta">
+                <div class="arch" aria-label="How it is built">
+                  <span class="arch__node">Trip CSVs<small>Feb 2024</small></span>
+                  <span class="arch__arrow" aria-hidden="true"></span>
+                  <span class="arch__node">Pandas + GeoPandas<small>stats + geo</small></span>
+                  <span class="arch__arrow" aria-hidden="true"></span>
+                  <span class="arch__node">Folium maps<small>interactive</small></span>
+                </div>
+                <div class="chips"><span>Python</span><span>Pandas</span><span>GeoPandas</span><span>Folium</span><span>SciPy</span><span>QGIS</span></div>
+                <div class="project__links">
+                  <a href="https://github.com/naufalzainula21/nyc-citibike-analysis" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" class="fill"><path d="M12 .5a11.5 11.5 0 0 0-3.6 22.4c.6.1.8-.3.8-.6v-2c-3.2.7-3.9-1.5-3.9-1.5-.5-1.3-1.3-1.7-1.3-1.7-1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.3.7-1.6-2.6-.3-5.3-1.3-5.3-5.7 0-1.3.5-2.3 1.2-3.1-.1-.3-.5-1.5.1-3.1 0 0 1-.3 3.2 1.2a11 11 0 0 1 5.8 0c2.2-1.5 3.2-1.2 3.2-1.2.6 1.6.2 2.8.1 3.1.8.8 1.2 1.8 1.2 3.1 0 4.4-2.7 5.4-5.3 5.7.4.4.8 1.1.8 2.2v3.2c0 .3.2.7.8.6A11.5 11.5 0 0 0 12 .5z"/></svg>Code</a>
+                  <a href="https://medium.com/@naufalzainula21/uncovering-nycs-bike-share-patterns-a-data-science-approach-to-urban-mobility-451d4e57be48" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" class="fill"><circle cx="6.6" cy="12" r="5.6"/><ellipse cx="16" cy="12" rx="2.7" ry="5.3"/><ellipse cx="21.4" cy="12" rx="1.05" ry="4.7"/></svg>Read on Medium</a>
+                </div>
+              </div>
+            </article>
+
+            <article class="card feature" data-cat="gis" style="--fx: var(--amber)">
+              <div class="feature__info">
+                <div class="project__top">
+                  <span class="project__cat" data-c="fx">GIS · mining operations</span>
+                  <span class="feature__badge">Generated sample data</span>
+                </div>
+                <h3 class="feature__title">Nickel Mining Operations Dashboard</h3>
+                <p class="feature__lede">A zero-dependency dashboard modelled on my survey work in Morowali: production, ore grade, fleet and environmental monitoring in day, week, month and year views, on two years of generated data.</p>
+                <ul class="feature__list">
+                  <li><b>Production</b> ore tonnes, Ni grade, stripping ratio</li>
+                  <li><b>Fleet</b> availability across 14 units</li>
+                  <li><b>Environment</b> dust, noise and pH vs PP 22/2021</li>
+                  <li><b>Map</b> pit blocks on Leaflet</li>
+                </ul>
+              </div>
+
+              <div class="feature__visual">
+                <div class="browser showcase">
+                  <div class="browser__bar">
+                    <span class="browser__dots" aria-hidden="true"><i></i><i></i><i></i></span>
+                    <div class="browser__tabs" role="tablist" aria-label="Project views"><button class="browser__tab is-active" role="tab" aria-selected="true">Overview</button><button class="browser__tab" role="tab" aria-selected="false">Environment</button></div>
+                    <span class="browser__file mono">dashboard/index.html</span>
+                  </div>
+                  <div class="browser__screen">
+                    <img class="is-active" src="assets/projects/mining-overview.webp" data-caption="Overview — daily KPIs, 14-day production and Ni grade trend" alt="Dashboard with ore production, nickel grade, stripping ratio, fleet availability, rainfall and hours lost, plus production and grade charts" loading="lazy" width="1400" height="538" style="object-fit:contain;object-position:center;background:#0d1117">
+                    <img src="assets/projects/mining-environment.webp" data-caption="Environment — six monitoring points against regulatory limits" alt="Environmental monitoring table with dust, noise, pH and turbidity at six points, all compliant" loading="lazy" width="1400" height="432" style="object-fit:contain;object-position:center;background:#0d1117">
+                    <span class="browser__progress" aria-hidden="true"></span>
+                  </div>
+                </div>
+                <p class="feature__caption mono">Overview — daily KPIs, 14-day production and Ni grade trend</p>
+                <p class="feature__note">All figures are generated sample data</p>
+              </div>
+
+              <div class="feature__meta">
+                <div class="arch" aria-label="How it is built">
+                  <span class="arch__node">Python<small>data generator</small></span>
+                  <span class="arch__arrow" aria-hidden="true"></span>
+                  <span class="arch__node">CSV + JSON<small>2 years</small></span>
+                  <span class="arch__arrow" aria-hidden="true"></span>
+                  <span class="arch__node">HTML + Chart.js<small>no server</small></span>
+                </div>
+                <div class="chips"><span>Python</span><span>HTML/CSS/JS</span><span>Chart.js</span><span>Leaflet</span><span>Zero dependencies</span></div>
+                <div class="project__links">
+                  <a href="https://github.com/naufalzainula21/mining-portfolio" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" class="fill"><path d="M12 .5a11.5 11.5 0 0 0-3.6 22.4c.6.1.8-.3.8-.6v-2c-3.2.7-3.9-1.5-3.9-1.5-.5-1.3-1.3-1.7-1.3-1.7-1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.3.7-1.6-2.6-.3-5.3-1.3-5.3-5.7 0-1.3.5-2.3 1.2-3.1-.1-.3-.5-1.5.1-3.1 0 0 1-.3 3.2 1.2a11 11 0 0 1 5.8 0c2.2-1.5 3.2-1.2 3.2-1.2.6 1.6.2 2.8.1 3.1.8.8 1.2 1.8 1.2 3.1 0 4.4-2.7 5.4-5.3 5.7.4.4.8 1.1.8 2.2v3.2c0 .3.2.7.8.6A11.5 11.5 0 0 0 12 .5z"/></svg>Code</a>
+                </div>
+              </div>
+            </article>
+
+            <article class="card feature feature--flip feature--flip-wide" data-cat="gis" style="--fx: var(--violet)">
+              <div class="feature__info">
+                <div class="project__top">
+                  <span class="project__cat" data-c="fx">Urban planning · thesis</span>
+                  <span class="feature__badge">ITB · 2024</span>
+                </div>
+                <h3 class="feature__title">Land Value &amp; the Al-Jabbar Mosque</h3>
+                <p class="feature__lede">Bachelor thesis at Institut Teknologi Bandung: did building the Al-Jabbar Grand Mosque change land prices in Gedebage, Bandung?</p>
+                <ul class="feature__list">
+                  <li><b>Question</b> land-price change after a new landmark</li>
+                  <li><b>Method</b> hedonic pricing</li>
+                  <li><b>Area</b> Gedebage District, Bandung</li>
+                  <li><b>Degree</b> B.Sc. Urban &amp; Regional Planning</li>
+                </ul>
+              </div>
+
+              <div class="feature__visual">
+                <div class="browser showcase">
+                  <div class="browser__bar">
+                    <span class="browser__dots" aria-hidden="true"><i></i><i></i><i></i></span>
+                    <div class="browser__tabs" role="tablist" aria-label="Project views"><button class="browser__tab is-active" role="tab" aria-selected="true">Method</button></div>
+                    <span class="browser__file mono">thesis · 2024</span>
+                  </div>
+                  <div class="browser__screen viz-screen">
+                    <div class="shot is-active" data-caption="Method — how hedonic pricing separates the effect of one feature"><div class="method">
+        <p class="method__eq mono">land price = f( <span>land attributes</span> + <span>location &amp; access</span> + <span>neighbourhood</span> + <b>mosque effect</b> )</p>
+        <div class="checks"><p class="corr__title">Approach</p><ul><li><span class="checks__ok" aria-hidden="true">✓</span><span>Collect land-price observations around the site</span><b class="mono">data</b></li><li><span class="checks__ok" aria-hidden="true">✓</span><span>Describe each parcel by its attributes</span><b class="mono">variables</b></li><li><span class="checks__ok" aria-hidden="true">✓</span><span>Fit a hedonic price model</span><b class="mono">regression</b></li><li><span class="checks__ok" aria-hidden="true">✓</span><span>Read the mosque term as its effect on price</span><b class="mono">result</b></li></ul></div>
+        <p class="model__note model__note--tight">Full thesis: “Identifikasi Perubahan Harga Lahan Akibat Pembangunan Masjid Al-Jabbar dengan Hedonic Pricing Method di Kecamatan Gedebage”.</p></div></div>
+                    <span class="browser__progress" aria-hidden="true"></span>
+                  </div>
+                </div>
+                <p class="feature__caption mono">Method — how hedonic pricing separates the effect of one feature</p>
+              </div>
+
+              <div class="feature__meta">
+                <div class="arch" aria-label="How it is built">
+                  <span class="arch__node">Land prices<small>Gedebage</small></span>
+                  <span class="arch__arrow" aria-hidden="true"></span>
+                  <span class="arch__node">Hedonic model<small>regression</small></span>
+                  <span class="arch__arrow" aria-hidden="true"></span>
+                  <span class="arch__node">Price effect<small>of the mosque</small></span>
+                </div>
+                <div class="chips"><span>GIS</span><span>Hedonic pricing</span><span>Regression</span><span>Urban planning</span></div>
+                
+              </div>
+            </article>
           </div>
           <div class="rail__nav">
             <button class="rail__btn" data-dir="-1" aria-label="Previous"><svg viewBox="0 0 24 24"><path d="M15 18l-6-6 6-6"/></svg></button>
