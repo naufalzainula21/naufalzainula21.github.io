@@ -8,13 +8,6 @@
   var PROJECTS = [
     {
       cat: 'data', label: 'Data pipeline', year: '2026',
-      title: 'Bank Marketing Pipeline',
-      desc: 'PySpark ETL that loads bank marketing and transaction data from Postgres and CSV into a Postgres warehouse, with modular extract/transform/load and timestamped logs.',
-      tags: ['PySpark', 'JDBC', 'PostgreSQL'],
-      repo: 'bank-marketing-data-pipeline'
-    },
-    {
-      cat: 'data', label: 'Data pipeline', year: '2026',
       title: 'PacCafe ETL & Data Quality',
       desc: 'Consolidates a Postgres database and a Google Sheet into a star-schema warehouse (source → staging → warehouse), with a log database and failed rows stored in MinIO.',
       tags: ['Python', 'PostgreSQL', 'MinIO', 'Docker'],

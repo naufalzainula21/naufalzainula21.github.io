@@ -357,6 +357,139 @@
                 </div>
               </div>
             </article>
+
+            <article class="card feature feature--flip feature--flip-wide" data-cat="data" style="--fx: var(--teal)">
+              <div class="feature__info">
+                <div class="project__top">
+                  <span class="project__cat" data-c="fx">Data engineering · ETL</span>
+                  <span class="feature__badge">1M+ rows loaded</span>
+                </div>
+                <h3 class="feature__title">Bank Marketing Data Pipeline</h3>
+                <p class="feature__lede">A PySpark ETL that merges a Postgres source and a million-row CSV into a clean Postgres warehouse, mapping every column from a source-to-target spec.</p>
+                <ul class="feature__list">
+                  <li><b>Extract</b> JDBC from Postgres, Spark CSV reader</li>
+                  <li><b>Transform</b> types, renames, date and gender fixes</li>
+                  <li><b>Load</b> truncate-then-append into 5 tables</li>
+                  <li><b>Logging</b> a timestamped log for every run</li>
+                </ul>
+              </div>
+
+              <div class="feature__visual">
+                <div class="browser showcase">
+                  <div class="browser__bar">
+                    <span class="browser__dots" aria-hidden="true"><i></i><i></i><i></i></span>
+                    <div class="browser__tabs" role="tablist" aria-label="Pipeline views">
+                      <button class="browser__tab is-active" role="tab" aria-selected="true">Flow</button>
+                      <button class="browser__tab" role="tab" aria-selected="false">Transforms</button>
+                      <button class="browser__tab" role="tab" aria-selected="false">Results</button>
+                    </div>
+                    <span class="browser__file mono">spark-submit main.py</span>
+                  </div>
+                  <div class="browser__screen viz-screen">
+                    <div class="shot is-active" data-caption="Flow — two sources, one Spark job, five warehouse tables">
+                      <ol class="flow" aria-label="Pipeline stages">
+                      <li class="flow__stage" style="--i:0">
+                        <span class="flow__dot" aria-hidden="true"></span>
+                        <div class="flow__head"><b>Sources</b><small>Postgres + CSV</small></div>
+                        <div class="flow__chips"><span>source DB · 3 tables</span><span>CSV · 9 Spark part files</span></div>
+                      </li>
+                      <li class="flow__stage" style="--i:1">
+                        <span class="flow__dot" aria-hidden="true"></span>
+                        <div class="flow__head"><b>Extract</b><small>PySpark</small></div>
+                        <div class="flow__chips"><span>JDBC read</span><span>spark.read.csv</span></div>
+                      </li>
+                      <li class="flow__stage" style="--i:2">
+                        <span class="flow__dot" aria-hidden="true"></span>
+                        <div class="flow__head"><b>Transform</b><small>PySpark</small></div>
+                        <div class="flow__chips"><span>cast</span><span>rename</span><span>parse dates</span><span>map gender</span><span>dedupe</span></div>
+                      </li>
+                      <li class="flow__stage" style="--i:3">
+                        <span class="flow__dot" aria-hidden="true"></span>
+                        <div class="flow__head"><b>Load</b><small>data_warehouse</small></div>
+                        <div class="flow__chips"><span>truncate → append</span><span>5 tables</span></div>
+                      </li>
+                      </ol>
+                      <p class="flow__log mono"><span></span>log/etl_&lt;timestamp&gt;.log · “=== Pipeline success ===”</p>
+                    </div>
+                    <div class="shot" data-caption="Transforms — rules from the source-to-target map, source on the left">
+                      <ul class="xfs" aria-label="Transformation rules">
+                        <li class="xf xf--hl">
+                          <span class="xf__map mono">CustomerDOB → birth_date</span>
+                          <span class="xf__from mono">21/6/65</span>
+                          <span class="xf__arrow" aria-hidden="true">→</span>
+                          <span class="xf__to mono">1965-06-21</span>
+                        </li>
+                        <li class="xf">
+                          <span class="xf__map mono">TransactionTime → transaction_time</span>
+                          <span class="xf__from mono">141103</span>
+                          <span class="xf__arrow" aria-hidden="true">→</span>
+                          <span class="xf__to mono">14:11:03</span>
+                        </li>
+                        <li class="xf">
+                          <span class="xf__map mono">CustGender → gender</span>
+                          <span class="xf__from mono">M · F · other</span>
+                          <span class="xf__arrow" aria-hidden="true">→</span>
+                          <span class="xf__to mono">Male · Female · Other</span>
+                        </li>
+                        <li class="xf">
+                          <span class="xf__map mono">balance → balance</span>
+                          <span class="xf__from mono">$-prefixed text</span>
+                          <span class="xf__arrow" aria-hidden="true">→</span>
+                          <span class="xf__to mono">INT</span>
+                        </li>
+                        <li class="xf">
+                          <span class="xf__map mono">duration → duration_in_year</span>
+                          <span class="xf__from mono">days</span>
+                          <span class="xf__arrow" aria-hidden="true">→</span>
+                          <span class="xf__to mono">floor(÷ 365)</span>
+                        </li>
+                      </ul>
+                      <p class="xf__note">Spark read <span class="mono">21/6/65</span> as 2065, so any date after 2025 is rolled back 100 years.</p>
+                    </div>
+                    <div class="shot" data-caption="Results — verified row counts and the customer gender split">
+                      <div class="model">
+                        <div class="model__stats">
+                          <div><b>1,048,567</b><span>customers</span></div>
+                          <div><b>1,048,567</b><span>transactions</span></div>
+                          <div><b>45,211</b><span>campaign rows</span></div>
+                        </div>
+                        <div class="split">
+                          <p class="corr__title">Customers by gender</p>
+                          <div class="split__bar" role="img" aria-label="Male 73.0 percent, Female 26.9 percent, Other 0.1 percent">
+                            <i class="split__seg split__seg--s1" style="--p:73.007%" data-tip="Male: 765,530 (73.0%)"></i>
+                            <i class="split__seg split__seg--s2" style="--p:26.888%" data-tip="Female: 281,936 (26.9%)"></i>
+                            <i class="split__seg split__seg--s3" style="--p:0.105%" data-tip="Other: 1,101 (0.1%)"></i>
+                          </div>
+                          <ul class="split__legend">
+                            <li><i class="split__key split__seg--s1"></i>Male <b class="mono">765,530</b> <span>73.0%</span></li>
+                            <li><i class="split__key split__seg--s2"></i>Female <b class="mono">281,936</b> <span>26.9%</span></li>
+                            <li><i class="split__key split__seg--s3"></i>Other <b class="mono">1,101</b> <span>0.1%</span></li>
+                          </ul>
+                          <table class="sr-only"><caption>Customers by gender</caption><tr><th>Gender</th><th>Customers</th></tr><tr><td>Male</td><td>765530</td></tr><tr><td>Female</td><td>281936</td></tr><tr><td>Other</td><td>1101</td></tr></table>
+                        </div>
+                        <p class="model__note model__note--tight">Transactions dated 1 Aug – 21 Oct 2016. Counts from the latest verified run.</p>
+                      </div>
+                    </div>
+                    <span class="browser__progress" aria-hidden="true"></span>
+                  </div>
+                </div>
+                <p class="feature__caption mono">Flow — two sources, one Spark job, five warehouse tables</p>
+              </div>
+
+              <div class="feature__meta">
+                <div class="arch" aria-label="How the pipeline is built">
+                  <span class="arch__node">Postgres + CSV<small>sources</small></span>
+                  <span class="arch__arrow" aria-hidden="true"></span>
+                  <span class="arch__node">PySpark<small>in Docker</small></span>
+                  <span class="arch__arrow" aria-hidden="true"></span>
+                  <span class="arch__node">Postgres DW<small>5 tables</small></span>
+                </div>
+                <div class="chips"><span>PySpark</span><span>PostgreSQL</span><span>JDBC</span><span>Docker</span><span>Jupyter</span></div>
+                <div class="project__links">
+                  <a href="https://github.com/naufalzainula21/bank-marketing-data-pipeline" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" class="fill"><path d="M12 .5a11.5 11.5 0 0 0-3.6 22.4c.6.1.8-.3.8-.6v-2c-3.2.7-3.9-1.5-3.9-1.5-.5-1.3-1.3-1.7-1.3-1.7-1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.3.7-1.6-2.6-.3-5.3-1.3-5.3-5.7 0-1.3.5-2.3 1.2-3.1-.1-.3-.5-1.5.1-3.1 0 0 1-.3 3.2 1.2a11 11 0 0 1 5.8 0c2.2-1.5 3.2-1.2 3.2-1.2.6 1.6.2 2.8.1 3.1.8.8 1.2 1.8 1.2 3.1 0 4.4-2.7 5.4-5.3 5.7.4.4.8 1.1.8 2.2v3.2c0 .3.2.7.8.6A11.5 11.5 0 0 0 12 .5z"/></svg>Code</a>
+                </div>
+              </div>
+            </article>
           </div>
           <div class="rail__nav">
             <button class="rail__btn" data-dir="-1" aria-label="Previous"><svg viewBox="0 0 24 24"><path d="M15 18l-6-6 6-6"/></svg></button>
