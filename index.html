@@ -133,118 +133,133 @@
             <button class="filter" data-filter="gis">GIS &amp; analysis</button>
           </div>
         </div>
-        <article class="card feature" data-cat="esports">
-          <div class="feature__info">
-            <div class="project__top">
-              <span class="project__cat" data-c="esports">Esports · Full-stack web app</span>
-              <span class="feature__badge"><span class="live"></span> In use by the team</span>
-            </div>
-            <h3 class="feature__title">Direborn All-in-One App</h3>
-            <p class="feature__lede">The Direborn Dota 2 division's own web app: a public hub for fans, plus a staff toolkit for running the team day to day. I designed and built it end to end.</p>
+        <div class="rail" data-rail="featured" aria-roledescription="carousel" aria-label="Featured projects">
+          <div class="rail__track" id="featured">
+            <article class="card feature" data-cat="esports">
+              <div class="feature__info">
+                <div class="project__top">
+                  <span class="project__cat" data-c="esports">Esports · Full-stack web app</span>
+                  <span class="feature__badge"><span class="live"></span> In use by the team</span>
+                </div>
+                <h3 class="feature__title">Direborn All-in-One App</h3>
+                <p class="feature__lede">Our Dota 2 division's web app: a public hub for fans and a staff toolkit for running the team. Built end to end by me.</p>
+                <ul class="feature__list">
+                  <li><b>Public hub</b> countdown, results, Pro Circuit</li>
+                  <li><b>Staff calendar</b> matches, scrims, tournaments</li>
+                  <li><b>Draft simulator</b> pro data, live pick/ban sync</li>
+                  <li><b>Stats &amp; admin</b> OpenDota games, staff-only edits</li>
+                </ul>
+              </div>
 
-            <ul class="feature__list">
-              <li><b>Public hub</b> Next-match countdown, recent form, results, schedule and the Dota 2 Pro Circuit path.</li>
-              <li><b>Team calendar</b> Matches, scrims, practice and tournaments in month, week and list views, visible only to staff.</li>
-              <li><b>Draft simulator</b> Hero knowledge base with pro-match data and a live pick/ban board that syncs across the team every 3 seconds.</li>
-              <li><b>Stats &amp; admin</b> Official games pulled from OpenDota; signed-in staff add events and enter scores, everyone else gets a read-only view.</li>
-            </ul>
+              <div class="feature__visual">
+                <div class="browser showcase">
+                  <div class="browser__bar">
+                    <span class="browser__dots" aria-hidden="true"><i></i><i></i><i></i></span>
+                    <div class="browser__tabs" role="tablist" aria-label="App screens">
+                      <button class="browser__tab is-active" role="tab" aria-selected="true" data-shot="0">Home</button>
+                      <button class="browser__tab" role="tab" aria-selected="false" data-shot="1">Draft</button>
+                      <button class="browser__tab" role="tab" aria-selected="false" data-shot="2">Calendar</button>
+                    </div>
+                  </div>
+                  <div class="browser__screen">
+                    <img class="is-active" src="assets/projects/direborn-home.webp" data-caption="Home — next match, form and results at a glance" alt="Direborn app home: next match countdown, recent form, upcoming events and latest results" loading="lazy" width="1280" height="1094">
+                    <img src="assets/projects/direborn-draft.webp" data-caption="Draft — counters and pro-match data for every hero" alt="Draft simulator: hero counters with pro-match win rates and the hero grid" loading="lazy" width="1280" height="756">
+                    <img src="assets/projects/direborn-calendar.webp" data-caption="Calendar — staff-only schedule of matches, scrims and tournaments" alt="Staff-only team calendar with tournaments, matches and scrims for December" loading="lazy" width="1280" height="952">
+                    <span class="browser__progress" aria-hidden="true"></span>
+                  </div>
+                </div>
+                <p class="feature__caption mono">Home — next match, form and results at a glance</p>
+              </div>
 
-            <div class="arch" aria-label="How the app is built">
-              <span class="arch__node">React 19 + Vite<small>app</small></span>
-              <span class="arch__arrow" aria-hidden="true"></span>
-              <span class="arch__node">Cloudflare Worker<small>/api</small></span>
-              <span class="arch__arrow" aria-hidden="true"></span>
-              <span class="arch__node">D1 · SQLite<small>events, draft data</small></span>
-              <span class="arch__src">+ OpenDota official games</span>
-            </div>
-
-            <div class="chips"><span>React 19</span><span>TypeScript</span><span>Vite</span><span>Cloudflare Workers</span><span>Cloudflare D1</span><span>OpenDota API</span><span>PWA</span></div>
-            <div class="project__links">
-              <a href="https://github.com/naufalzainula21/direborn_all_in_one_web" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" class="fill"><path d="M12 .5a11.5 11.5 0 0 0-3.6 22.4c.6.1.8-.3.8-.6v-2c-3.2.7-3.9-1.5-3.9-1.5-.5-1.3-1.3-1.7-1.3-1.7-1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.3.7-1.6-2.6-.3-5.3-1.3-5.3-5.7 0-1.3.5-2.3 1.2-3.1-.1-.3-.5-1.5.1-3.1 0 0 1-.3 3.2 1.2a11 11 0 0 1 5.8 0c2.2-1.5 3.2-1.2 3.2-1.2.6 1.6.2 2.8.1 3.1.8.8 1.2 1.8 1.2 3.1 0 4.4-2.7 5.4-5.3 5.7.4.4.8 1.1.8 2.2v3.2c0 .3.2.7.8.6A11.5 11.5 0 0 0 12 .5z"/></svg>App code</a>
-              <a href="https://github.com/naufalzainula21/draft_direborn_app" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" class="fill"><path d="M12 .5a11.5 11.5 0 0 0-3.6 22.4c.6.1.8-.3.8-.6v-2c-3.2.7-3.9-1.5-3.9-1.5-.5-1.3-1.3-1.7-1.3-1.7-1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.3.7-1.6-2.6-.3-5.3-1.3-5.3-5.7 0-1.3.5-2.3 1.2-3.1-.1-.3-.5-1.5.1-3.1 0 0 1-.3 3.2 1.2a11 11 0 0 1 5.8 0c2.2-1.5 3.2-1.2 3.2-1.2.6 1.6.2 2.8.1 3.1.8.8 1.2 1.8 1.2 3.1 0 4.4-2.7 5.4-5.3 5.7.4.4.8 1.1.8 2.2v3.2c0 .3.2.7.8.6A11.5 11.5 0 0 0 12 .5z"/></svg>Draft simulator code</a>
-              <a href="https://naufalzainula21.github.io/draft_direborn_app/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M7 17 17 7M8 7h9v9"/></svg>Try the draft demo</a>
-            </div>
-          </div>
-
-          <div class="feature__visual">
-            <div class="browser showcase">
-              <div class="browser__bar">
-                <span class="browser__dots" aria-hidden="true"><i></i><i></i><i></i></span>
-                <div class="browser__tabs" role="tablist" aria-label="App screens">
-                  <button class="browser__tab is-active" role="tab" aria-selected="true" data-shot="0">Home</button>
-                  <button class="browser__tab" role="tab" aria-selected="false" data-shot="1">Draft</button>
-                  <button class="browser__tab" role="tab" aria-selected="false" data-shot="2">Calendar</button>
+              <div class="feature__meta">
+                <div class="arch" aria-label="How the app is built">
+                  <span class="arch__node">React 19 + Vite<small>app</small></span>
+                  <span class="arch__arrow" aria-hidden="true"></span>
+                  <span class="arch__node">Cloudflare Worker<small>/api</small></span>
+                  <span class="arch__arrow" aria-hidden="true"></span>
+                  <span class="arch__node">D1 · SQLite<small>events, drafts</small></span>
+                </div>
+                <div class="chips"><span>React 19</span><span>TypeScript</span><span>Cloudflare Workers</span><span>D1</span><span>OpenDota API</span></div>
+                <div class="project__links">
+                  <a href="https://github.com/naufalzainula21/direborn_all_in_one_web" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" class="fill"><path d="M12 .5a11.5 11.5 0 0 0-3.6 22.4c.6.1.8-.3.8-.6v-2c-3.2.7-3.9-1.5-3.9-1.5-.5-1.3-1.3-1.7-1.3-1.7-1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.3.7-1.6-2.6-.3-5.3-1.3-5.3-5.7 0-1.3.5-2.3 1.2-3.1-.1-.3-.5-1.5.1-3.1 0 0 1-.3 3.2 1.2a11 11 0 0 1 5.8 0c2.2-1.5 3.2-1.2 3.2-1.2.6 1.6.2 2.8.1 3.1.8.8 1.2 1.8 1.2 3.1 0 4.4-2.7 5.4-5.3 5.7.4.4.8 1.1.8 2.2v3.2c0 .3.2.7.8.6A11.5 11.5 0 0 0 12 .5z"/></svg>App code</a>
+                  <a href="https://github.com/naufalzainula21/draft_direborn_app" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" class="fill"><path d="M12 .5a11.5 11.5 0 0 0-3.6 22.4c.6.1.8-.3.8-.6v-2c-3.2.7-3.9-1.5-3.9-1.5-.5-1.3-1.3-1.7-1.3-1.7-1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.3.7-1.6-2.6-.3-5.3-1.3-5.3-5.7 0-1.3.5-2.3 1.2-3.1-.1-.3-.5-1.5.1-3.1 0 0 1-.3 3.2 1.2a11 11 0 0 1 5.8 0c2.2-1.5 3.2-1.2 3.2-1.2.6 1.6.2 2.8.1 3.1.8.8 1.2 1.8 1.2 3.1 0 4.4-2.7 5.4-5.3 5.7.4.4.8 1.1.8 2.2v3.2c0 .3.2.7.8.6A11.5 11.5 0 0 0 12 .5z"/></svg>Draft simulator code</a>
+                  <a href="https://naufalzainula21.github.io/draft_direborn_app/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M7 17 17 7M8 7h9v9"/></svg>Try the draft demo</a>
                 </div>
               </div>
-              <div class="browser__screen">
-                <img class="is-active" src="assets/projects/direborn-home.webp" data-caption="Home — next match, form and results at a glance" alt="Direborn app home: next match countdown, recent form, upcoming events and latest results" loading="lazy" width="1280" height="1094">
-                <img src="assets/projects/direborn-draft.webp" data-caption="Draft — counters and pro-match data for every hero" alt="Draft simulator: hero counters with pro-match win rates and the hero grid" loading="lazy" width="1280" height="756">
-                <img src="assets/projects/direborn-calendar.webp" data-caption="Calendar — staff-only schedule of matches, scrims and tournaments" alt="Staff-only team calendar with tournaments, matches and scrims for December" loading="lazy" width="1280" height="952">
-                <span class="browser__progress" aria-hidden="true"></span>
+            </article>
+
+            <article class="card feature feature--flip" data-cat="apps" style="--fx:#3b8cf0">
+              <div class="feature__info">
+                <div class="project__top">
+                  <span class="project__cat" data-c="fx">Web app · PWA · Finance</span>
+                  <span class="feature__badge">Installs like a native app</span>
+                </div>
+                <h3 class="feature__title">Jon Pocket</h3>
+                <p class="feature__lede">A mobile-first budget tracker for Indonesian banks and e-wallets, with months that run payday to payday. No framework, no build step.</p>
+                <ul class="feature__list">
+                  <li><b>Pockets</b> Jago, BCA, GoPay, OVO and transfers</li>
+                  <li><b>Smart budgets</b> safe-to-spend and a budget assistant</li>
+                  <li><b>Insights &amp; stats</b> pace alerts, charts, savings goals</li>
+                  <li><b>Offline-first sync</b> merges across devices, iOS Shortcuts</li>
+                </ul>
               </div>
-            </div>
-            <p class="feature__caption mono">Home — next match, form and results at a glance</p>
-          </div>
-        </article>
 
-        <article class="card feature feature--flip" data-cat="apps" style="--fx:#3b8cf0">
-          <div class="feature__info">
-            <div class="project__top">
-              <span class="project__cat" data-c="fx">Web app · PWA · Personal finance</span>
-              <span class="feature__badge">Installs like a native app</span>
-            </div>
-            <h3 class="feature__title">Jon Pocket</h3>
-            <p class="feature__lede">A mobile-first budget tracker built around how money actually moves in Indonesia: bank accounts and e-wallets as pockets, and a month that runs from payday to payday. Plain HTML, CSS and JavaScript with no framework and no build step.</p>
-
-            <ul class="feature__list">
-              <li><b>Pockets &amp; transfers</b> Bank Jago, BCA, GoPay, OVO or your own pockets; top-ups between them are tracked but not counted as spending.</li>
-              <li><b>Budgets that keep up</b> Per-category limits, a safe-to-spend meter and a budget assistant that re-fits every limit to the money left this cycle.</li>
-              <li><b>Insights &amp; assistant</b> Spots categories running above their usual pace and answers questions like “How much can I spend today?” from your own data, on the device.</li>
-              <li><b>Stats &amp; goals</b> Weekly, monthly and yearly charts, top spending and income, savings goals and a 50/30/20 check.</li>
-              <li><b>Offline-first sync</b> Saves on the phone first, then syncs to the cloud and merges edits from other devices item by item. Quick-add from iPhone Shortcuts with a private key.</li>
-            </ul>
-
-            <div class="arch" aria-label="How the app is built">
-              <span class="arch__node">Browser<small>localStorage + service worker</small></span>
-              <span class="arch__arrow" aria-hidden="true"></span>
-              <span class="arch__node">Pages Functions<small>/api · auth, sync</small></span>
-              <span class="arch__arrow" aria-hidden="true"></span>
-              <span class="arch__node">Cloudflare D1<small>per-account data</small></span>
-              <span class="arch__src">Passwords hashed with PBKDF2 · HttpOnly session cookies</span>
-            </div>
-
-            <div class="chips"><span>HTML/CSS/JS</span><span>PWA</span><span>Service worker</span><span>Cloudflare Pages Functions</span><span>Cloudflare D1</span><span>iOS Shortcuts</span></div>
-            <div class="project__links">
-              <a href="https://github.com/naufalzainula21/financial_planner_app" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" class="fill"><path d="M12 .5a11.5 11.5 0 0 0-3.6 22.4c.6.1.8-.3.8-.6v-2c-3.2.7-3.9-1.5-3.9-1.5-.5-1.3-1.3-1.7-1.3-1.7-1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.3.7-1.6-2.6-.3-5.3-1.3-5.3-5.7 0-1.3.5-2.3 1.2-3.1-.1-.3-.5-1.5.1-3.1 0 0 1-.3 3.2 1.2a11 11 0 0 1 5.8 0c2.2-1.5 3.2-1.2 3.2-1.2.6 1.6.2 2.8.1 3.1.8.8 1.2 1.8 1.2 3.1 0 4.4-2.7 5.4-5.3 5.7.4.4.8 1.1.8 2.2v3.2c0 .3.2.7.8.6A11.5 11.5 0 0 0 12 .5z"/></svg>Code</a>
-            </div>
-          </div>
-
-          <div class="feature__visual">
-            <div class="phone-stage showcase">
-              <div class="seg" role="tablist" aria-label="App screens">
-                <button class="browser__tab is-active" role="tab" aria-selected="true">Home</button>
-                <button class="browser__tab" role="tab" aria-selected="false">Transactions</button>
-                <button class="browser__tab" role="tab" aria-selected="false">Budget</button>
-                <button class="browser__tab" role="tab" aria-selected="false">Stats</button>
-                <button class="browser__tab" role="tab" aria-selected="false">Assistant</button>
+              <div class="feature__visual">
+                <div class="phone-stage showcase">
+                  <div class="seg" role="tablist" aria-label="App screens">
+                    <button class="browser__tab is-active" role="tab" aria-selected="true">Home</button>
+                    <button class="browser__tab" role="tab" aria-selected="false">Transactions</button>
+                    <button class="browser__tab" role="tab" aria-selected="false">Budget</button>
+                    <button class="browser__tab" role="tab" aria-selected="false">Stats</button>
+                    <button class="browser__tab" role="tab" aria-selected="false">Assistant</button>
+                  </div>
+                  <div class="phone">
+                    <div class="browser__screen phone__screen">
+                      <img class="is-active" src="assets/projects/jonpocket-home.webp" data-caption="Home — balance across every pocket, insights and safe-to-spend" alt="Jon Pocket home screen with total balance, pockets and an insight about bills" loading="lazy" width="780" height="1688">
+                      <img src="assets/projects/jonpocket-activity.webp" data-caption="Transactions — spending trend, filters and day-by-day history" alt="Transaction summary with a spending chart and today's transactions" loading="lazy" width="780" height="1688">
+                      <img src="assets/projects/jonpocket-plan.webp" data-caption="Budget — monthly budget ring and per-category limits" alt="Budgeting screen with a donut chart of category limits" loading="lazy" width="780" height="1688">
+                      <img src="assets/projects/jonpocket-stats.webp" data-caption="Stats — weekly spending curve and top categories" alt="Statistics screen with a weekly spending chart" loading="lazy" width="780" height="1688">
+                      <img src="assets/projects/jonpocket-assistant.webp" data-caption="Assistant — quick answers about bills, budgets and saving" alt="Assistant screen with suggested questions" loading="lazy" width="780" height="1688">
+                      <span class="browser__progress" aria-hidden="true"></span>
+                    </div>
+                  </div>
+                </div>
+                <p class="feature__caption mono">Home — balance across every pocket, insights and safe-to-spend</p>
+                <p class="feature__note">Shown with sample data</p>
               </div>
-              <div class="phone">
-                <div class="browser__screen phone__screen">
-                  <img class="is-active" src="assets/projects/jonpocket-home.webp" data-caption="Home — balance across every pocket, insights and safe-to-spend" alt="Jon Pocket home screen with total balance, pockets and an insight about bills" loading="lazy" width="780" height="1688">
-                  <img src="assets/projects/jonpocket-activity.webp" data-caption="Transactions — spending trend, filters and day-by-day history" alt="Transaction summary with a spending chart and today's transactions" loading="lazy" width="780" height="1688">
-                  <img src="assets/projects/jonpocket-plan.webp" data-caption="Budget — monthly budget ring and per-category limits" alt="Budgeting screen with a donut chart of category limits" loading="lazy" width="780" height="1688">
-                  <img src="assets/projects/jonpocket-stats.webp" data-caption="Stats — weekly spending curve and top categories" alt="Statistics screen with a weekly spending chart" loading="lazy" width="780" height="1688">
-                  <img src="assets/projects/jonpocket-assistant.webp" data-caption="Assistant — quick answers about bills, budgets and saving" alt="Assistant screen with suggested questions" loading="lazy" width="780" height="1688">
-                  <span class="browser__progress" aria-hidden="true"></span>
+
+              <div class="feature__meta">
+                <div class="arch" aria-label="How the app is built">
+                  <span class="arch__node">Browser<small>offline storage</small></span>
+                  <span class="arch__arrow" aria-hidden="true"></span>
+                  <span class="arch__node">Pages Functions<small>auth, sync</small></span>
+                  <span class="arch__arrow" aria-hidden="true"></span>
+                  <span class="arch__node">Cloudflare D1<small>per account</small></span>
+                </div>
+                <div class="chips"><span>HTML/CSS/JS</span><span>PWA</span><span>Pages Functions</span><span>D1</span><span>PBKDF2</span></div>
+                <div class="project__links">
+                  <a href="https://github.com/naufalzainula21/financial_planner_app" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" class="fill"><path d="M12 .5a11.5 11.5 0 0 0-3.6 22.4c.6.1.8-.3.8-.6v-2c-3.2.7-3.9-1.5-3.9-1.5-.5-1.3-1.3-1.7-1.3-1.7-1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.3.7-1.6-2.6-.3-5.3-1.3-5.3-5.7 0-1.3.5-2.3 1.2-3.1-.1-.3-.5-1.5.1-3.1 0 0 1-.3 3.2 1.2a11 11 0 0 1 5.8 0c2.2-1.5 3.2-1.2 3.2-1.2.6 1.6.2 2.8.1 3.1.8.8 1.2 1.8 1.2 3.1 0 4.4-2.7 5.4-5.3 5.7.4.4.8 1.1.8 2.2v3.2c0 .3.2.7.8.6A11.5 11.5 0 0 0 12 .5z"/></svg>Code</a>
                 </div>
               </div>
-            </div>
-            <p class="feature__caption mono">Home — balance across every pocket, insights and safe-to-spend</p>
-            <p class="feature__note">Shown with sample data</p>
+            </article>
           </div>
-        </article>
+          <div class="rail__nav">
+            <button class="rail__btn" data-dir="-1" aria-label="Previous"><svg viewBox="0 0 24 24"><path d="M15 18l-6-6 6-6"/></svg></button>
+            <span class="rail__count mono" aria-live="polite"></span>
+            <button class="rail__btn" data-dir="1" aria-label="Next"><svg viewBox="0 0 24 24"><path d="M9 18l6-6-6-6"/></svg></button>
+          </div>
+        </div>
 
-        <div class="projects" id="projects"></div>
+        <div class="rail" data-rail="projects" aria-roledescription="carousel" aria-label="More projects">
+          <div class="rail__track" id="projects">
+          </div>
+          <div class="rail__nav">
+            <button class="rail__btn" data-dir="-1" aria-label="Previous"><svg viewBox="0 0 24 24"><path d="M15 18l-6-6 6-6"/></svg></button>
+            <span class="rail__count mono" aria-live="polite"></span>
+            <button class="rail__btn" data-dir="1" aria-label="Next"><svg viewBox="0 0 24 24"><path d="M9 18l6-6-6-6"/></svg></button>
+          </div>
+        </div>
+
 
         <div class="latest">
           <div class="latest__head">

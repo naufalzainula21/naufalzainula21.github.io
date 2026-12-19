@@ -106,7 +106,56 @@
       el.classList.toggle('is-hidden', !show);
       if (show) { el.style.animation = 'none'; void el.offsetWidth; el.style.animation = ''; }
     });
+    resetRails();
   }
+
+  /* ---------- Sliders ---------- */
+  // Each .rail has a scroll-snapping track, prev/next buttons and a page counter.
+  var rails = [];
+  function initRails() {
+    document.querySelectorAll('.rail').forEach(function (rail) {
+      var track = rail.querySelector('.rail__track');
+      var nav = rail.querySelector('.rail__nav');
+      var prev = rail.querySelector('[data-dir="-1"]');
+      var next = rail.querySelector('[data-dir="1"]');
+      var count = rail.querySelector('.rail__count');
+      track.tabIndex = 0;
+
+      function items() { return [].filter.call(track.children, function (el) { return !el.classList.contains('is-hidden'); }); }
+      function metrics() {
+        var list = items();
+        if (!list.length) return { n: 0, per: 1, pages: 0, step: 1 };
+        var w = list[0].getBoundingClientRect().width;
+        var gap = parseFloat(getComputedStyle(track).columnGap) || 0;
+        var per = Math.max(1, Math.round((track.clientWidth + gap) / (w + gap)));
+        return { n: list.length, per: per, pages: Math.ceil(list.length / per), step: per * (w + gap) };
+      }
+      function update() {
+        rail.classList.toggle('is-empty', items().length === 0);
+        var m = metrics();
+        nav.hidden = m.pages <= 1;
+        var max = track.scrollWidth - track.clientWidth;
+        var page = track.scrollLeft >= max - 2 ? m.pages : Math.min(m.pages, Math.round(track.scrollLeft / m.step) + 1);
+        count.textContent = page + ' / ' + m.pages;
+        prev.disabled = track.scrollLeft <= 2;
+        next.disabled = track.scrollLeft >= max - 2;
+      }
+      function go(dir) { track.scrollBy({ left: dir * metrics().step, behavior: 'smooth' }); }
+
+      prev.addEventListener('click', function () { go(-1); });
+      next.addEventListener('click', function () { go(1); });
+      track.addEventListener('keydown', function (e) {
+        if (e.key === 'ArrowRight') { e.preventDefault(); go(1); }
+        if (e.key === 'ArrowLeft') { e.preventDefault(); go(-1); }
+      });
+      var raf = 0;
+      track.addEventListener('scroll', function () { cancelAnimationFrame(raf); raf = requestAnimationFrame(update); }, { passive: true });
+      addEventListener('resize', update);
+      rails.push({ reset: function () { track.scrollTo({ left: 0, behavior: 'auto' }); update(); }, update: update });
+      update();
+    });
+  }
+  function resetRails() { rails.forEach(function (r) { r.reset(); }); }
 
   /* ---------- Featured project screen showcases ---------- */
   // Each .showcase holds tab buttons and screenshots (img[data-caption]); they rotate while on screen.
@@ -245,6 +294,7 @@
   });
   drawContours();
   initShowcases();
+  initRails();
   document.getElementById('statProjects').textContent = PROJECTS.length + document.querySelectorAll('.feature').length;
   initTheme();
   initNav();
