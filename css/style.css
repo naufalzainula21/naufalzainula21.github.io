@@ -165,6 +165,16 @@ svg.fill { fill: currentColor; stroke: none; }
 .section__head--row { display: flex; justify-content: space-between; align-items: end; gap: 2rem; max-width: none; flex-wrap: wrap; }
 
 /* Now */
+#now { position: relative; overflow: hidden; isolation: isolate; }
+#now::before {
+  content: ''; position: absolute; inset: 0; z-index: -1; pointer-events: none;
+  background: url('../assets/direborn-team.jpg') center 35% / cover no-repeat;
+  opacity: var(--now-photo-opacity); filter: var(--now-photo-filter);
+  -webkit-mask-image: linear-gradient(to bottom, transparent 0%, #000 22%, #000 70%, transparent 100%);
+  mask-image: linear-gradient(to bottom, transparent 0%, #000 22%, #000 70%, transparent 100%);
+}
+[data-theme="dark"] { --now-photo-opacity: .10; --now-photo-filter: grayscale(.35) contrast(1.1); }
+[data-theme="light"] { --now-photo-opacity: .16; --now-photo-filter: grayscale(.2) contrast(1.15); }
 .now-grid { display: grid; grid-template-columns: 1.5fr 1fr 1fr; gap: 1rem; }
 .now { display: flex; flex-direction: column; gap: .75rem; }
 .now p { color: var(--muted); font-size: .95rem; }
